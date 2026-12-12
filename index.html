@@ -71,56 +71,70 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 .card .serif{font-size:32px;font-weight:300}
 .sect{padding:96px 0 120px}
 .sect h2{font-size:44px;font-weight:400;margin:0 0 36px}
-/* home: editorial chapters */
+/* home: changes with the drop (admin switch: before / live / after) */
 .ch{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--mid);color:var(--bone)}
 .ch>.m{position:absolute;inset:0;background-size:cover;background-position:center}
 .ch.film>.m{animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .ch .cap{position:absolute;left:clamp(20px,3.4vw,48px);right:clamp(20px,3.4vw,48px);bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.ch .num{font-size:clamp(64px,8vw,112px);line-height:.9;font-weight:300;text-decoration:none}
 .ch .go{color:var(--bone);text-decoration:none;border-bottom:1px solid var(--camel);padding-bottom:6px}
 .ch .go:hover{color:var(--camel)}
 .ch .tagf{position:absolute;top:96px;right:clamp(20px,3.4vw,48px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .hero-m{background-image:url(./hero.jpg)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:var(--bone)}
-.pair .ch{height:100svh}
-.quiet{background:var(--mid);color:var(--bone);text-align:center;padding:clamp(120px,18vw,220px) 20px}
-.quiet p{font-size:clamp(34px,4.6vw,60px);line-height:1.1;margin:0;font-weight:300}
-.ea{padding:clamp(96px,12vw,160px) 20px;text-align:center}
+.still-m{background-image:url(./n03-w.jpg)}
+.ch .reg{position:absolute;left:0;right:0;bottom:clamp(56px,10vh,110px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 20px;text-align:center}
+.ch .reg form{width:min(420px,100%);display:flex;flex-direction:column;gap:12px;text-align:left}
+.ch .reg .sur{border-bottom-color:var(--bone)}.ch .reg .sur input,.ch .reg .sur button{color:var(--bone)}.ch .reg .sur input::placeholder{color:#c9c3b8}
+.ch .reg .sc{opacity:.85}
+.row1{padding:clamp(56px,7vw,96px) 0 clamp(80px,9vw,128px)}
+.row1 .lab{display:block;margin-bottom:28px;color:var(--soft)}
+.ea{padding:clamp(80px,10vw,140px) 20px;text-align:center;border-top:1px solid var(--line)}
 .ea h2{font-size:clamp(34px,4vw,48px);font-weight:400;margin:0 0 12px}
 .ea form{max-width:440px;margin:32px auto 0;display:flex;flex-direction:column;gap:14px;text-align:left}
 .ea .sur{border-bottom-color:var(--ink)}.ea .sur input{color:var(--ink)}.ea .sur input::placeholder{color:#6b7587}.ea .sur button{color:var(--ink)}
 .ea .sc{opacity:1}.ea .sc input{accent-color:var(--mid)}
-@media(max-width:760px){.hero-m{background-image:url(./hero-v.jpg)}.pair{grid-template-columns:1fr}.ch .tagf{top:84px}}
+.phase{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;padding:18px 16px;font-size:12px;color:var(--soft);border-top:1px solid var(--line)}
+.phase button{border:1px solid var(--line);background:none;min-height:36px;padding:0 14px;font-size:12px;cursor:pointer;color:var(--ink)}
+.phase button[aria-pressed=true]{background:var(--mid);color:var(--bone);border-color:var(--mid)}
+[data-ph]{display:none}
+body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],body[data-phase=after] [data-ph~=after]{display:block}
+.card .cut{margin-top:-6px}
+@media(max-width:760px){.hero-m{background-image:url(./hero-v.jpg)}.ch .tagf{top:84px}}
 </style>
 <section data-view="home">
-<div class="ch film" data-handoff="Hero film: muted loop, poster first">
-<div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the winter film."></div>
+<div data-ph="before">
+<div class="ch film" data-handoff="Before the drop: Seed film, then the skit in skit week">
+<div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the Seed film, then the skit."></div>
 <span class="tagf">Film</span>
-<div class="cap"><span class="lab">Winter</span><span class="lab" style="opacity:.7">Scroll</span></div>
+<div class="reg"><span class="lab">Winter</span><p class="serif" style="font-size:clamp(28px,3.4vw,40px);margin:0;font-weight:300">The next release reaches this list first.</p>
+<form class="su-form" novalidate><div class="sur"><label class="vh" for="bEmail">Email</label><input id="bEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form></div>
 </div>
+</div>
+<div data-ph="live">
+<div class="ch film" data-handoff="Drop live: the skit film">
+<div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the skit film."></div>
+<span class="tagf">Film</span>
+<div class="cap"><span class="lab">Winter</span><a href="#shop" class="lab go">Shop</a></div>
+</div>
+<div class="wrap row1"><div class="grid3" data-grid></div></div>
+</div>
+<div data-ph="after">
 <div class="ch">
-<div class="m" style="background-image:url(./n01-w.jpg)" role="img" aria-label="Cloth in window light. Placeholder for the N°01 campaign photo."></div>
-<div class="cap"><a href="#n01" class="num serif">N°01</a><a href="#n01" class="lab go">View N°01</a></div>
+<div class="m still-m" role="img" aria-label="Placeholder for one campaign still."></div>
+<div class="cap"><span class="lab">Winter</span></div>
 </div>
-<div class="pair">
-<div class="ch"><div class="m" style="background-image:url(./n02-a.jpg)" role="img" aria-label="Placeholder for the N°02 campaign photo."></div><div class="cap"><a href="#n02" class="num serif">N°02</a></div></div>
-<div class="ch film"><div class="m" style="background-image:url(./n02-b.jpg)" role="img" aria-label="Placeholder for the N°02 film, vertical."></div><span class="tagf">Film</span><div class="cap"><span></span><a href="#n02" class="lab go">View N°02</a></div></div>
-</div>
-<div class="ch">
-<div class="m" style="background-image:url(./n03-w.jpg)" role="img" aria-label="Placeholder for the N°03 campaign photo."></div>
-<div class="cap"><a href="#n03" class="num serif">N°03</a><a href="#n03" class="lab go">View N°03</a></div>
-</div>
-<div class="quiet"><p class="serif">Found, not advertised.</p></div>
+<div class="wrap row1"><div class="grid3" data-grid></div></div>
 <div class="ea">
 <h2 class="serif">Early access</h2>
 <p style="margin:0">The next release reaches this list first.</p>
-<form class="su-form" novalidate><div class="sur"><label class="vh" for="hEmail">Email</label><input id="hEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form>
+<form class="su-form" novalidate><div class="sur"><label class="vh" for="aEmail">Email</label><input id="aEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form>
 </div>
+</div>
+<div class="phase" role="group" aria-label="Demo only. Home page state"><span>Demo only. Home page:</span><button data-phase="before">Before the drop</button><button data-phase="live">Drop live</button><button data-phase="after">Sold out</button></div>
 </section>
 
 <section data-view="shop" hidden>
-<div class="wrap sect"><h2 class="serif">Winter</h2><div class="grid3" data-grid></div></div>
+<div class="wrap sect"><h2 class="serif">Winter</h2><div data-ph="live after"><div class="grid3" data-grid></div></div><div data-ph="before"><p>Winter is not open yet.</p><a class="link" href="#early">Early access</a></div></div>
 </section>
 
 <style>
@@ -136,6 +150,10 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 .sz{width:62px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:14px}
 .sz:hover{border-color:var(--camel)}
 .sz[aria-pressed=true]{background:var(--mid);color:var(--bone)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.colb{min-height:48px;padding:0 4px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13px;color:var(--ink)}
+.colb:hover{border-color:var(--camel)}
+.colb[aria-pressed=true]{border-color:var(--ink);border-bottom-width:3px}
 .sz.out{border-style:dashed;color:#7d8696;text-decoration:line-through}
 .links{display:flex;gap:22px;flex-wrap:wrap}
 .msg{font-size:13px;color:var(--ox);min-height:20px;margin:0}
@@ -156,7 +174,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <div class="gal" id="gal" aria-label="Product images"></div>
 <div class="info">
 <div class="crumb"><a href="#shop">Shop</a><svg class="i" style="width:14px;height:14px"><use href="#i-right"/></svg><span id="pCrumb">N°02</span></div>
-<h1 class="serif" id="pName">N°02</h1><span id="pPrice">EGP —</span>
+<h1 class="serif" id="pName">N°02</h1><span class="note" id="pCut" style="display:block;margin-top:10px">Men's cut</span><span id="pPrice">EGP —</span>
+<div id="colBox" hidden style="margin:0 0 22px"><p class="lab" style="margin:0 0 10px">Colour</p><div class="cols" id="cols" role="group" aria-label="Colour"></div><p class="note" id="colMat" style="margin:10px 0 0"></p></div>
 <p class="note" id="pFit">Cut with room for a knit. Take your usual size.</p>
 <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
 <div class="links"><a class="lab ul" href="#size-guide">Size guide</a><button class="lab ul" id="openFinder">Find your size</button></div>
@@ -415,9 +434,9 @@ footer nav a{text-decoration:none;opacity:.85}footer nav a:hover{color:var(--cam
 <script>
 {
 const P={
-n01:{n:'N°01',sizes:['XS','S','M','L'],out:['L'],model:'She is 172 cm. Wears S.',kind:'coat',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',54,56,58,60],['Length',104,106,108,110],['Shoulder',40,41,42,43],['Sleeve',60,61,62,63]]},
-n02:{n:'N°02',sizes:['S','M','L','XL'],out:['XL'],model:'He is 183 cm. Wears M.',kind:'jacket',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',56,59,62,65],['Length',66,68,70,72],['Shoulder',45,47,49,51],['Sleeve',63,64,65,66]]},
-n03:{n:'N°03',sizes:['S','M','L','XL'],out:[],model:'He is 183 cm. Wears M.',kind:'knit',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',54,57,60,63],['Length',68,70,72,74],['Shoulder',46,48,50,52],['Sleeve',62,63,64,65]]}};
+n01:{n:'N°01',cut:'Women',sizes:['XS','S','M','L'],out:['L'],model:'She is 172 cm. Wears S.',kind:'coat',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',54,56,58,60],['Length',104,106,108,110],['Shoulder',40,41,42,43],['Sleeve',60,61,62,63]]},
+n02:{n:'N°02',cut:'Men',col:[['Beige','Gabardine'],['Light beige','Gabardine'],['Black','Water-resistant. Matte'],['Light blue','Water-resistant. Matte']],sizes:['S','M','L','XL'],out:['XL'],model:'He is 183 cm. Wears M.',kind:'jacket',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',56,59,62,65],['Length',66,68,70,72],['Shoulder',45,47,49,51],['Sleeve',63,64,65,66]]},
+n03:{n:'N°03',cut:'Men',sizes:['S','M','L','XL'],out:[],model:'He is 183 cm. Wears M.',kind:'knit',mat:'Composition, weight and care from the tech pack.',m:[['Chest (pit to pit)',54,57,60,63],['Length',68,70,72,74],['Shoulder',46,48,50,52],['Sleeve',62,63,64,65]]}};
 const IM=k=>['a','b','c','d'].map(s=>`./${k}-${s}.jpg`);
 const ALT=['The cloth in window light','Folds in side light','Close-up of the weave','Close-up of the label'];
 const GOV={Alexandria:{fee:85,areas:['Roushdy','Smouha','Sporting','Miami','Gleem']},Cairo:{fee:95,areas:['Zamalek','Maadi','Heliopolis','New Cairo']},Giza:{fee:95,areas:['Dokki','Mohandessin','Sheikh Zayed','6th of October']}};
@@ -425,10 +444,15 @@ const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 let bag=[];try{bag=JSON.parse(sessionStorage.getItem('noirBag')||'[]')}catch(e){}
-let cur='n02',sel=null,ans={},step=0,order=null,lbI=0,lastFocus=null;
+let phase='live';try{phase=sessionStorage.getItem('noirPhase')||'live'}catch(e){}
+let cur='n02',col=null,sel=null,ans={},step=0,order=null,lbI=0,lastFocus=null;
+const isOut=(p,s)=>phase==='after'||p.out.includes(s);
 const save=()=>{try{sessionStorage.setItem('noirBag',JSON.stringify(bag))}catch(e){}};
 
-$$('[data-grid]').forEach(g=>g.innerHTML=Object.entries(P).map(([k,p])=>`<a class="card" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="note">EGP —</span></div></a>`).join(''));
+function cards(){$$('[data-grid]').forEach(g=>g.innerHTML=Object.entries(P).map(([k,p])=>`<a class="card" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="note">${phase==='after'?'Sold out':'EGP —'}</span></div><span class="note cut">${p.cut}'s cut${p.col?' · '+p.col.length+' colours':''}</span></a>`).join(''))}
+function setPhase(v){phase=v;try{sessionStorage.setItem('noirPhase',v)}catch(e){}document.body.dataset.phase=v;$$('[data-phase]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.phase===v));cards()}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-phase]');if(b){setPhase(b.dataset.phase);if(location.hash.slice(1)==='handoff')location.hash='home'}});
+setPhase(phase);
 
 const views=['home','shop','early','bag','checkout','received','size-guide','returns','shipping','privacy','contact','handoff'];
 function show(v){$$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.dataset.v=v;closeAll();window.scrollTo(0,0)}
@@ -444,23 +468,25 @@ function route(){
 
 function renderProduct(){
   const p=P[cur];
-  $('#pName').textContent=p.n;$('#pCrumb').textContent=p.n;$('#pModel').textContent=p.model;$('#pMat').textContent=p.mat;$('#mbName').textContent=p.n+' · EGP —';
-  $('#pMsg').textContent='';$('#notifyBox').hidden=true;$('#addBtn').textContent='Add to bag';
+  $('#pName').textContent=p.n;$('#pCut').textContent=p.cut+"'s cut";$('#colBox').hidden=!p.col;if(p.col){col=col&&p.col.some(c=>c[0]===col)?col:p.col[0][0];$('#cols').innerHTML=p.col.map(c=>`<button class="colb" aria-pressed="${c[0]===col}" data-c="${c[0]}">${c[0]}</button>`).join('');colInfo()}else col=null;$('#pCrumb').textContent=p.n;$('#pModel').textContent=p.model;$('#pMat').textContent=p.mat;$('#mbName').textContent=p.n+' · EGP —';
+  $('#pMsg').textContent='';$('#notifyBox').hidden=true;
   $('#gal').innerHTML=IM(cur).map((src,i)=>`<button data-i="${i}" aria-label="Open image: ${ALT[i]}"><img src="${src}" alt="${ALT[i]}" ${i>1?'loading="lazy"':''}></button>`).join('');
-  $('#sizes').innerHTML=p.sizes.map(s=>`<button class="sz${p.out.includes(s)?' out':''}" aria-pressed="false" data-s="${s}" aria-label="${s}${p.out.includes(s)?', sold out':''}">${s}</button>`).join('');
+  $('#sizes').innerHTML=p.sizes.map(s=>`<button class="sz${isOut(p,s)?' out':''}" aria-pressed="false" data-s="${s}" aria-label="${s}${isOut(p,s)?', sold out':''}">${s}</button>`).join('');$('#addBtn').disabled=phase==='after';$('#addBtn').textContent=phase==='after'?'Sold out':'Add to bag';
   $('#mTable').innerHTML='<tr><th></th>'+p.sizes.map(s=>`<th>${s}</th>`).join('')+'</tr>'+p.m.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
 }
 $('#sizes').addEventListener('click',e=>{
   const b=e.target.closest('.sz');if(!b)return;const s=b.dataset.s,p=P[cur];
-  if(p.out.includes(s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
+  if(isOut(p,s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
   sel=s;$('#notifyBox').hidden=true;$('#pMsg').textContent='';markSel();
 });
+function colInfo(){const c=P[cur].col.find(c=>c[0]===col);$('#colMat').textContent=c[1]+'.';$$('.colb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===col))}
+$('#cols').addEventListener('click',e=>{const b=e.target.closest('.colb');if(!b)return;col=b.dataset.c;colInfo()});
 function markSel(){$$('.sz').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sel))}
 $('#notifyForm').addEventListener('submit',e=>{e.preventDefault();$('#notifyBox').innerHTML='<p class="note" style="margin:0">Noted. One email when it returns. Nothing else.</p>'});
 function add(){
   if(!sel){$('#pMsg').textContent='Choose a size first.';$('#sizes').scrollIntoView({behavior:'smooth',block:'center'});return}
-  const f=bag.find(i=>i.k===cur&&i.s===sel);
-  if(f){if(f.q>=2){$('#pMsg').textContent='Two per size, per order.';return}f.q++}else bag.push({k:cur,s:sel,q:1});
+  const f=bag.find(i=>i.k===cur&&i.s===sel&&(i.c||null)===col);
+  if(f){if(f.q>=2){$('#pMsg').textContent='Two per size, per order.';return}f.q++}else bag.push({k:cur,s:sel,c:col,q:1});
   save();count();openDrawer();
 }
 $('#addBtn').addEventListener('click',add);$('#mbAdd').addEventListener('click',add);
@@ -469,7 +495,7 @@ function count(){$('#bagN').textContent=`(${bag.reduce((a,i)=>a+i.q,0)})`}
 function renderBag(lines,sum,compact){
   if(!bag.length){lines.innerHTML=`<p class="note">Your bag is empty.</p><a class="btn ghost" href="#shop">Shop</a>`;sum.hidden=true;sum.innerHTML='';return}
   sum.hidden=false;
-  lines.innerHTML=bag.map((i,x)=>`<div class="line"><img src="${IM(i.k)[0]}" alt="${P[i.k].n}"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><a href="#${i.k}" class="serif" style="font-size:26px;text-decoration:none">${P[i.k].n}</a><span>EGP —</span></div><span class="note">Size ${i.s}</span><div style="display:flex;gap:16px;align-items:center;margin-top:auto"><div class="qty"><button aria-label="One less" data-d="-1" data-x="${x}">${ic('minus')}</button><span>${i.q}</span><button aria-label="One more" data-d="1" data-x="${x}">${ic('plus')}</button></div><button class="link" data-rm="${x}">Remove</button></div></div></div>`).join('');
+  lines.innerHTML=bag.map((i,x)=>`<div class="line"><img src="${IM(i.k)[0]}" alt="${P[i.k].n}"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><a href="#${i.k}" class="serif" style="font-size:26px;text-decoration:none">${P[i.k].n}</a><span>EGP —</span></div><span class="note">${i.c?esc(i.c)+' · ':''}Size ${i.s}</span><div style="display:flex;gap:16px;align-items:center;margin-top:auto"><div class="qty"><button aria-label="One less" data-d="-1" data-x="${x}">${ic('minus')}</button><span>${i.q}</span><button aria-label="One more" data-d="1" data-x="${x}">${ic('plus')}</button></div><button class="link" data-rm="${x}">Remove</button></div></div></div>`).join('');
   sum.innerHTML=`<div class="row"><span>Pieces</span><span>${bag.reduce((a,i)=>a+i.q,0)}</span></div><div class="row note"><span>Delivery</span><span>At checkout</span></div><hr><p class="note" style="margin:0">Cash on delivery. Open it with the courier before you pay.</p><a class="btn" href="#checkout">Checkout</a>${compact?'<a class="link" href="#bag" style="align-self:center">View bag</a>':''}`;
 }
 document.addEventListener('click',e=>{
@@ -516,7 +542,7 @@ function fillAreas(){area.innerHTML='<option value="">Choose</option>'+(GOV[gov.
 gov.addEventListener('change',fillAreas);fillAreas();
 function renderSum(){
   const fee=GOV[gov.value]?.fee;
-  $('#coSum').innerHTML=bag.map(i=>`<div class="row"><span>${P[i.k].n} · ${i.s} × ${i.q}</span><span>EGP —</span></div>`).join('')+`<div class="row note"><span>Delivery${gov.value?' to '+esc(gov.value):''}</span><span>${fee?'EGP '+fee:'Choose governorate'}</span></div><hr><div class="row" style="font-weight:500"><span>Total</span><span>EGP —</span></div><p class="note" style="margin:0">Arrives in 2 to 3 working days. We confirm on WhatsApp first.</p><button class="btn" form="coForm" type="submit">Place order</button>`;
+  $('#coSum').innerHTML=bag.map(i=>`<div class="row"><span>${P[i.k].n}${i.c?' · '+esc(i.c):''} · ${i.s} × ${i.q}</span><span>EGP —</span></div>`).join('')+`<div class="row note"><span>Delivery${gov.value?' to '+esc(gov.value):''}</span><span>${fee?'EGP '+fee:'Choose governorate'}</span></div><hr><div class="row" style="font-weight:500"><span>Total</span><span>EGP —</span></div><p class="note" style="margin:0">Arrives in 2 to 3 working days. We confirm on WhatsApp first.</p><button class="btn" form="coForm" type="submit">Place order</button>`;
 }
 const clr=e=>{const f=e.target.closest('.f');if(f&&e.target.checkValidity()){f.classList.remove('bad');f.querySelector('.err').textContent=''}};
 $('#coForm').addEventListener('input',clr);$('#coForm').addEventListener('change',clr);
@@ -533,7 +559,7 @@ $('#coForm').addEventListener('submit',e=>{
   bag=[];save();count();e.target.reset();fillAreas();location.hash='received';
 });
 function renderDone(){
-  $('#doneBox').innerHTML=`<span class="lab" style="color:var(--soft)">Order ${order.id}</span><h1 class="serif">Received.</h1><p class="serif" style="font-size:26px;margin:0;line-height:1.3">A WhatsApp message follows shortly. Confirm it there.</p><div><div class="kv"><span class="note">Pieces</span><span>${order.items.map(i=>`${P[i.k].n} · ${i.s} × ${i.q}`).join('<br>')}</span></div><div class="kv"><span class="note">Payment</span><span>Cash on delivery</span></div><div class="kv"><span class="note">To</span><span>${esc(order.addr)}</span></div><div class="kv"><span class="note">Arriving</span><span>In 2 to 3 working days</span></div></div><ol style="margin:0;padding-left:18px;font-size:15px"><li>Confirm on WhatsApp within 48 hours.</li><li>The courier calls before arriving.</li><li>Open it with the courier. Then pay.</li></ol><p class="note" style="margin:0">A copy is in your email.</p><a href="#shop" class="link" style="align-self:flex-start">${ic('left')}Back to the shop</a>`;
+  $('#doneBox').innerHTML=`<span class="lab" style="color:var(--soft)">Order ${order.id}</span><h1 class="serif">Received.</h1><p class="serif" style="font-size:26px;margin:0;line-height:1.3">A WhatsApp message follows shortly. Confirm it there.</p><div><div class="kv"><span class="note">Pieces</span><span>${order.items.map(i=>`${P[i.k].n}${i.c?' · '+esc(i.c):''} · ${i.s} × ${i.q}`).join('<br>')}</span></div><div class="kv"><span class="note">Payment</span><span>Cash on delivery</span></div><div class="kv"><span class="note">To</span><span>${esc(order.addr)}</span></div><div class="kv"><span class="note">Arriving</span><span>In 2 to 3 working days</span></div></div><ol style="margin:0;padding-left:18px;font-size:15px"><li>Confirm on WhatsApp within 48 hours.</li><li>The courier calls before arriving.</li><li>Open it with the courier. Then pay.</li></ol><p class="note" style="margin:0">A copy is in your email.</p><a href="#shop" class="link" style="align-self:flex-start">${ic('left')}Back to the shop</a>`;
 }
 
 /* size guide page */
@@ -548,8 +574,7 @@ function steps(){const k=P[cur].kind;return[
   {id:'sh',t:'Your shoulders.',o:[['narrow','Narrow',fig(12)],['average','Average',fig(18)],['broad','Broad',fig(26)]],hint:'Think of jackets you own. Tight across the back means broad.'},
   {id:'ws',t:'Where your weight sits.',o:[['upper','Upper body'],['even','Even'],['lower','Lower body']]},
   {id:'bd',t:'Your build.',o:[['torso','Longer torso'],['even','Even'],['legs','Longer legs']]},
-  k==='knit'?{id:'fp',t:'How you like it.',o:[['close','Close'],['cut','As cut'],['easy','Easy']]}:{id:'ov',t:'Usually worn over.',o:[['shirt','A shirt'],['knit','A knit']]},
-  ...(k==='knit'?[{id:'fr',t:'You usually buy.',o:[['men',"Men's sizes"],['women',"Women's sizes"]]}]:[])
+  k==='knit'?{id:'fp',t:'How you like it.',o:[['close','Close'],['cut','As cut'],['easy','Easy']]}:{id:'ov',t:'Usually worn over.',o:[['shirt','A shirt'],['knit','A knit']]}
 ]}
 $('#openFinder').addEventListener('click',()=>{step=ans.h?1:0;drawStep();openPane('#pane')});
 function head(n,t){return`<div class="row"><span class="lab" style="color:var(--soft)">Find your size · ${P[cur].n}</span><button class="x" data-close aria-label="Close">${ic('x')}</button></div><div class="bar"><i style="width:${Math.round(n/t*100)}%"></i></div>`}
@@ -581,7 +606,7 @@ function drawResult(){
     html+=`<span class="note">${h} cm · ${w} kg</span><span class="serif big" style="font-size:54px">No size yet</span><span class="tag" style="align-self:flex-start">Ask us</span><p class="serif" style="font-size:23px;margin:0;line-height:1.3">We cannot place you with confidence. We would rather tell you now.</p><div class="why">A person reads your answers. We reply the same day.</div><button class="btn" data-wa>${ic('chat')}Send answers on WhatsApp</button><p class="note" style="margin:0">Nothing is sent until you tap.</p><button class="link" data-a="again">Change answers</button>`;
     $('#sheet').innerHTML=html;return;
   }
-  const fem=p.kind==='coat'||ans.fr==='women',bmi=w/((h/100)**2);
+  const fem=p.cut==='Women',bmi=w/((h/100)**2);
   let score=1+(bmi-(fem?21.5:23))/3+(h-(fem?166:178))/20;
   if(ans.sh==='broad')score+=.4;if(ans.sh==='narrow')score-=.4;
   if(ans.ws==='upper')score+=.15;if(ans.ws==='lower')score-=.1;
@@ -589,7 +614,7 @@ function drawResult(){
   const max=avail.length-1,idx=Math.min(max,Math.max(0,Math.round(score))),frac=score-Math.floor(score);
   const between=score>0&&score<max&&frac>.35&&frac<.65;
   const lo=avail[Math.floor(Math.max(0,Math.min(max-1,score)))],hi=avail[Math.min(max,Math.floor(Math.max(0,score))+1)];
-  const pickS=between?(ans.sh==='broad'?hi:lo):avail[idx],sold=p.out.includes(pickS);
+  const pickS=between?(ans.sh==='broad'?hi:lo):avail[idx],sold=isOut(p,pickS);
   const desc=`${h} cm · ${w} kg${ans.sh?' · '+ans.sh+' shoulders':''}`;
   const hem=p.kind==='coat'?(h<162?'Lands mid-calf on you.':h>174?'Lands at the knee on you.':'Lands just below the knee.'):p.kind==='jacket'?(ans.bd==='torso'?'Sits just above the belt line.':'Sits at the belt line.'):'Sits at the hip.';
   if(between){
@@ -603,10 +628,10 @@ function drawResult(){
 }
 
 const rows=[
-['Home','Full-screen chapters: film hero, one chapter per N° (wide photo, a photo and film pair, wide photo), the tagline, early access. Header sits over the film and turns Midnight on scroll.','Each chapter is a section Kareem sets in admin: photo or film (desktop 16:9, phone 9:16), the N° it links to. Films muted, looping, poster first, compressed for phone data. Add or remove chapters per drop.'],
+['Home','Three states, switch at the bottom of the home page. Before the drop: full-screen film and the early access field, no pieces. Drop live: the skit film, then one row of the three N° with cut and price, sign-up in the footer. Sold out: one campaign still, the row marked Sold out, early access for the next release.','One admin switch: Before, Live, Sold out. Kareem sets the film or still per state (desktop 16:9, phone 9:16). Films muted, looping, poster first, compressed for phone data. Sold out shows only when stock is truly zero. Never a countdown.'],
 ['Shop','All pieces in one grid.','Order of pieces set in admin.'],
-['Product','Photo zoom with arrows, size select, sold-out size opens Notify me, add to bag opens the drawer, two per size, folding sections, pinned Add to bag on phones.','Stock per size, prices, photos, film, measurements, material and fit line from admin. Notify me sends one email on restock.'],
-['Find your size','Six questions, Clear, Between two and Ask us results, marks the size.','Runs in the browser only. Swap demo logic for the sizing data file Claude supplies. WhatsApp opens with answers prefilled. Save recommended size and confidence on the order.'],
+['Product','Cut line under the name. N°02 has a colour choice; the colour sets the material (beige and light beige gabardine, black and light blue water-resistant). Photo zoom with arrows, size select, sold-out size opens Notify me, add to bag opens the drawer, two per size, folding sections, pinned Add to bag on phones.','Colours, material per colour, price per colour if it differs, stock per colour and size, photos per colour, film, measurements, material and fit line from admin. Notify me sends one email on restock.'],
+['Find your size','Five questions. The cut of the piece sets the body baseline, so it never asks women or men. Clear, Between two and Ask us results, marks the size.','Runs in the browser only. Swap demo logic for the sizing data file Claude supplies. WhatsApp opens with answers prefilled. Save recommended size and confidence on the order.'],
 ['Bag','Drawer and full page, quantity, remove, empty state, kept for the visit.','Hold stock a few minutes during checkout.'],
 ['Checkout','Governorate sets areas and fee, required fields, Egyptian mobile check, errors in place.','Real areas and fees from admin. Remember-me on the device only. Pixels fire on purchase. No discount field.'],
 ['Early access','Header link, menu link, page and footer form. Email check, unticked consent box required, confirm message.','Double opt-in: one confirmation email, then added to the customer book with consent date. Same list feeds release emails. Needs the e-marketing licence (legal tab).'],
@@ -692,7 +717,7 @@ hr{border-top-color:var(--line)}
 body[data-v=home] .top{position:fixed;left:0;right:0;background:transparent;border-bottom-color:transparent;transition:background .4s,border-color .4s}
 body[data-v=home].scrolled .top{background:var(--mid);border-bottom-color:var(--navy)}
 body[data-v=home] .demo{display:none}
-body[data-v=home] footer .su,body[data-v=early] footer .su{display:none}
+body[data-v=home]:not([data-phase=live]) footer .su,body[data-v=early] footer .su{display:none}
 @media (prefers-reduced-motion:reduce){.ch.film>.m{animation:none}}
 </style>
 </body>
