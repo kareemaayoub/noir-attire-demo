@@ -789,5 +789,27 @@ body.t-c{font-family:'Host Grotesk',"Helvetica Neue",Helvetica,Arial,sans-serif}
 :is(.top,footer,.ch,[data-view=home],[data-view=shop],.sheet.left,.lb) :focus-visible{outline-color:var(--bone)}
 #pPrice,.price,td,.qty span{font-variant-numeric:tabular-nums lining-nums}
 </style>
+<style>
+/* light pass: Bone ground everywhere, Midnight only as ink. Dark lives in photos and film only */
+[data-view=home],[data-view=shop]{background:var(--bone);color:var(--ink)}
+[data-view=home] .ea{border-top:1px solid var(--line)}
+[data-view=home] .ea .sur{border-bottom-color:var(--ink)}[data-view=home] .ea .sur input,[data-view=home] .ea .sur button{color:var(--ink)}[data-view=home] .ea .sur input::placeholder{color:#4c566a}
+[data-view=home] .ea .sc input{accent-color:var(--mid)}
+[data-view=shop] .link{color:var(--ink)}
+.top{background:var(--bone);color:var(--ink);border-bottom:1px solid var(--line)}
+.top nav a:hover{color:var(--soft)}
+body[data-v=home] .top{color:var(--bone)}
+body[data-v=home].scrolled .top{background:var(--bone);color:var(--ink);border-bottom-color:var(--line)}
+.demo{border-bottom:1px solid var(--line)}
+footer{background:var(--bone);color:var(--ink);border-top:1px solid var(--line)}
+footer nav a:hover{color:var(--soft)}
+footer .fb{border-top-color:var(--line);color:var(--soft);opacity:1}
+footer .sur{border-bottom-color:var(--ink)}footer .sur input,footer .sur button{color:var(--ink)}footer .sur input::placeholder{color:#4c566a}
+footer .sc input{accent-color:var(--mid)}
+.sheet.left{background:var(--bone);color:var(--ink)}
+.sheet.left hr{border-color:var(--line)!important}
+:is(.top,footer,[data-view=home],[data-view=shop],.sheet.left) :focus-visible{outline-color:var(--ink)}
+:is(.ch,.lb,body[data-v=home]:not(.scrolled) .top) :focus-visible{outline-color:var(--bone)}
+</style>
 </body>
 </html>
