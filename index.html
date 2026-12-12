@@ -6,7 +6,7 @@
 <title>Noir Attire website demo</title>
 <meta name="claude:search" content="A clickable prototype of the Noir Attire online store with home, shop, three product pages, a size assistant side panel, bag drawer, checkout, order received, size guide and policy pages. Midnight and bone palette, serif wordmark, moody cloth photography. A working website mock-up made as a developer handoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--mid:#0E1A2A;--navy:#1D2F4E;--bone:#EFEAE0;--camel:#BFA478;--ox:#5A2A2E;--seal:#CDB079;--ink:#0E1A2A;--soft:#3A4A63;--line:#CFC7B7;--pane:#E6DFD2}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +56,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 <header class="top"><div class="wrap">
 <div><button class="menuBtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><nav aria-label="Main"><a class="lab" href="#shop">Shop</a><a class="lab" href="#size-guide">Size guide</a><a class="lab" href="#early">Early access</a></nav></div>
 <a href="#home" class="wm serif" aria-label="Noir Attire, home"><span class="wn">NOIR</span><span class="wa">ATTIRE</span></a>
-<div class="r"><a href="#bag" id="bagLink" class="lab" aria-label="Bag"><svg class="i"><use href="#i-bag"/></svg><span class="hideS">Bag</span> <span id="bagN">(0)</span></a></div>
+<div class="r"><a href="#bag" id="bagLink" class="lab" aria-label="Bag"><svg class="i"><use href="#i-bag"/></svg><span class="hideS">Bag</span> <span id="bagN">0</span></a></div>
 </div></header>
 
 <main id="app">
@@ -185,9 +185,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </div>
 <p class="note" id="pModel">He is 183 cm. Wears M.</p>
 <div>
-<details><summary>Material and care<svg class="i"><use href="#i-down"/></svg></summary><div id="pMat">Composition and care from the tech pack.</div></details>
-<details id="mBox"><summary>Measurements<svg class="i"><use href="#i-down"/></svg></summary><div><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></div></details>
-<details><summary>Delivery and returns<svg class="i"><use href="#i-down"/></svg></summary><div>Cash on delivery. Open it with the courier before you pay. <a href="#shipping">Delivery</a> · <a href="#returns">Returns</a></div></details>
+<section class="ps"><h2>Cloth</h2><dl class="facts" id="pMat"></dl></section>
+<section class="ps" id="mBox"><h2>Measurements</h2><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></section>
+<section class="ps"><h2>Delivery and returns</h2><p>Cash on delivery. Open it with the courier before you pay.</p><p>Change of mind: 7 days. Faults: 14 days. <a href="#returns">How returns work</a></p></section>
 </div>
 </div>
 </div>
@@ -333,15 +333,14 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <h1 class="serif">Handoff notes</h1>
 <p class="note">What clicks in this demo, and what the real site wires up. Full spec in the website brief.</p>
 <div class="phase" role="group" aria-label="Demo only. Home page state"><span>Home page state:</span><button data-phase="before">Before the drop</button><button data-phase="live">Drop live</button><button data-phase="after">Sold out</button></div>
-<div class="tsw" role="group" aria-label="Type setup"><span>Type:</span><button data-type="t-c">C. Garamond + Helvetica</button><button data-type="t-a">A. Cormorant + Inter</button><button data-type="t-b">B. Helvetica only</button></div>
 <h2 class="serif">Pages</h2>
 <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Page</th><th>Works in this demo</th><th>Wire for real</th></tr></thead><tbody id="hoRows"></tbody></table></div>
 <h2 class="serif">Rules for every page</h2>
 <table><tbody>
 <tr><td>Button words</td><td>Add to bag · Checkout · Sold out · Notify me · Size guide · Find your size · Place order</td></tr>
 <tr><td>Never</td><td>Pop-ups, countdowns, sale badges, strikethrough prices, reviews, star ratings, rotating promo bars, discount field at checkout</td></tr>
-<tr><td>Colours</td><td>Midnight #0E1A2A header, footer, hero. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
-<tr><td>Type</td><td>EB Garamond for N° numbers, names and titles. Helvetica Neue (system) for everything else, sentence case, no tracking. Wordmark stays the logo file, never retyped</td></tr>
+<tr><td>Colours</td><td>Midnight #0E1A2A header, footer, hero, home, shop. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
+<tr><td>Type</td><td>EB Garamond for N° numbers and product names only. Host Grotesk (Google Fonts, free) for everything else: two sizes, sentence case, no letter-spacing. No serif headlines. Wordmark stays the logo file, never retyped</td></tr><tr><td>Grounds</td><td>Midnight for home, shop, header, footer. Bone for product pages, bag, checkout and policy pages</td></tr><tr><td>Addresses</td><td>Each N° keeps one address forever, for example /n/01. Never renumber, never reuse</td></tr><tr><td>System text</td><td>Use the exact strings in this demo for empty bag, sold out, notify, errors, 404, order received. No platform defaults, no Powered by line, no payment-icon strip</td></tr><tr><td>Later</td><td>Archive page after the first drop sells: every N° ever made, sold out kept and marked</td></tr>
 <tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
 <tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Left out until the real seal file exists. Then small, in the footer only</td></tr>
 <tr><td>Admin settings</td><td>Sizes, prices, stock, delivery fee per area, max pieces per order, stock hold time, few-left number (off by default)</td></tr>
@@ -468,7 +467,7 @@ function route(){
 
 function renderProduct(){
   const p=P[cur];
-  $('#pName').textContent=p.n;$('#pCut').textContent=p.cut+"'s cut";$('#colBox').hidden=!p.col;if(p.col){col=col&&p.col.some(c=>c[0]===col)?col:p.col[0][0];$('#cols').innerHTML=p.col.map(c=>`<button class="colb" aria-pressed="${c[0]===col}" data-c="${c[0]}">${c[0]}</button>`).join('');colInfo()}else col=null;$('#pCrumb').textContent=p.n;$('#pModel').textContent=p.model;$('#pMat').textContent=p.mat;$('#mbName').textContent=p.n+' · EGP —';
+  $('#pName').textContent=p.n;$('#pCut').textContent=p.cut+"'s cut";$('#colBox').hidden=!p.col;if(p.col){col=col&&p.col.some(c=>c[0]===col)?col:p.col[0][0];$('#cols').innerHTML=p.col.map(c=>`<button class="colb" aria-pressed="${c[0]===col}" data-c="${c[0]}">${c[0]}</button>`).join('');colInfo()}else col=null;$('#pCrumb').textContent=p.n;$('#pModel').textContent=p.model;fillMat();$('#mbName').textContent=p.n+' · EGP —';
   $('#pMsg').textContent='';$('#notifyBox').hidden=true;
   $('#gal').innerHTML=IM(cur).map((src,i)=>`<button data-i="${i}" aria-label="Open image: ${ALT[i]}"><img src="${src}" alt="${ALT[i]}" ${i>1?'loading="lazy"':''}></button>`).join('');
   $('#sizes').innerHTML=p.sizes.map(s=>`<button class="sz${isOut(p,s)?' out':''}" aria-pressed="false" data-s="${s}" aria-label="${s}${isOut(p,s)?', sold out':''}">${s}</button>`).join('');$('#addBtn').disabled=phase==='after';$('#addBtn').textContent=phase==='after'?'Sold out':'Add to bag';
@@ -479,7 +478,8 @@ $('#sizes').addEventListener('click',e=>{
   if(isOut(p,s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
   sel=s;$('#notifyBox').hidden=true;$('#pMsg').textContent='';markSel();
 });
-function colInfo(){const c=P[cur].col.find(c=>c[0]===col);$('#colMat').textContent=c[1]+'.';$$('.colb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===col))}
+function fillMat(){const p=P[cur],c=p.col?p.col.find(x=>x[0]===col):null,TP='<span class="tp">From the tech pack</span>';$('#pMat').innerHTML=[['Cloth',c?c[1]:TP],['Weight',TP],['Closure',TP],['Made in',TP],['Care',TP]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+function colInfo(){const c=P[cur].col.find(c=>c[0]===col);$('#colMat').textContent=c[1]+'.';fillMat();$$('.colb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===col))}
 $('#cols').addEventListener('click',e=>{const b=e.target.closest('.colb');if(!b)return;col=b.dataset.c;colInfo()});
 function markSel(){$$('.sz').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sel))}
 $('#notifyForm').addEventListener('submit',e=>{e.preventDefault();$('#notifyBox').innerHTML='<p class="note" style="margin:0">Noted. One email when it returns. Nothing else.</p>'});
@@ -490,13 +490,13 @@ function add(){
   save();count();openDrawer();
 }
 $('#addBtn').addEventListener('click',add);$('#mbAdd').addEventListener('click',add);
-function count(){$('#bagN').textContent=`(${bag.reduce((a,i)=>a+i.q,0)})`}
+function count(){$('#bagN').textContent=bag.reduce((a,i)=>a+i.q,0)}
 
 function renderBag(lines,sum,compact){
-  if(!bag.length){lines.innerHTML=`<p class="note">Your bag is empty.</p><a class="btn ghost" href="#shop">Shop</a>`;sum.hidden=true;sum.innerHTML='';return}
+  if(!bag.length){lines.innerHTML=`<p class="note">Nothing in the bag.</p><a class="btn ghost" href="#shop">Shop</a>`;sum.hidden=true;sum.innerHTML='';return}
   sum.hidden=false;
   lines.innerHTML=bag.map((i,x)=>`<div class="line"><img src="${IM(i.k)[0]}" alt="${P[i.k].n}"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><a href="#${i.k}" class="serif" style="font-size:26px;text-decoration:none">${P[i.k].n}</a><span>EGP —</span></div><span class="note">${i.c?esc(i.c)+' · ':''}Size ${i.s}</span><div style="display:flex;gap:16px;align-items:center;margin-top:auto"><div class="qty"><button aria-label="One less" data-d="-1" data-x="${x}">${ic('minus')}</button><span>${i.q}</span><button aria-label="One more" data-d="1" data-x="${x}">${ic('plus')}</button></div><button class="link" data-rm="${x}">Remove</button></div></div></div>`).join('');
-  sum.innerHTML=`<div class="row"><span>Pieces</span><span>${bag.reduce((a,i)=>a+i.q,0)}</span></div><div class="row note"><span>Delivery</span><span>At checkout</span></div><hr><p class="note" style="margin:0">Cash on delivery. Open it with the courier before you pay.</p><a class="btn" href="#checkout">Checkout</a>${compact?'<a class="link" href="#bag" style="align-self:center">View bag</a>':''}`;
+  sum.innerHTML=`<div class="row"><span>Pieces</span><span>${bag.reduce((a,i)=>a+i.q,0)}</span></div><div class="row note"><span>Delivery</span><span>At checkout</span></div><hr><p class="note" style="margin:0">Cash on delivery. Open it with the courier before you pay. Returns within 7 days.</p><a class="btn" href="#checkout">Checkout</a>${compact?'<a class="link" href="#bag" style="align-self:center">View bag</a>':''}`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-d],[data-rm]');if(!b)return;
@@ -759,9 +759,35 @@ body.t-c,body.t-b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webki
 .tsw button[aria-pressed=true]{background:var(--mid);color:var(--bone);border-color:var(--mid)}
 </style>
 <script>
-(()=>{let t='t-c';try{t=sessionStorage.getItem('noirType')||'t-c'}catch(e){}
+(()=>{let t='t-c';
 const set=v=>{document.body.classList.remove('t-a','t-b','t-c');document.body.classList.add(v);try{sessionStorage.setItem('noirType',v)}catch(e){}document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===v))};
 set(t);document.addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b)set(b.dataset.type)});})();
 </script>
+<style>
+/* report pass: Host Grotesk UI, EB Garamond N° only, Midnight-led brand pages */
+body.t-c{font-family:'Host Grotesk',"Helvetica Neue",Helvetica,Arial,sans-serif}
+.t-c .serif{font-family:'Host Grotesk',"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:-.01em}
+.t-c :is(.info h1,.card .serif,.line a.serif){font-family:'EB Garamond',Georgia,serif;letter-spacing:0}
+.t-c :is(.doc h1,.page h1,.done h1,[data-view="404"] h1){font-size:30px;line-height:1.15;font-weight:400}
+.t-c .doc h2{font-size:18px;font-weight:500}
+.t-c .sheet h2.serif{font-size:24px!important}
+.t-c .ch .reg .serif{font-size:clamp(22px,2.4vw,28px)!important}
+[data-view=home],[data-view=shop]{background:var(--mid);color:var(--bone)}
+[data-view=home] .ea{border-top:1px solid var(--navy)}
+[data-view=home] .ea .sur{border-bottom-color:var(--bone)}[data-view=home] .ea .sur input,[data-view=home] .ea .sur button{color:var(--bone)}[data-view=home] .ea .sur input::placeholder{color:#b9b4ab}
+[data-view=home] .ea .sc input{accent-color:var(--camel)}
+[data-view=shop] .link{color:var(--bone)}
+.card .price,.card .cut{color:inherit}
+.ps{border-top:1px solid var(--line);padding:18px 0 6px}
+.ps h2{font-size:14px;font-weight:500;margin:0 0 10px}
+.ps p{font-size:14px;margin:0 0 8px}
+.facts{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin:0;font-size:14px}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+.tp{color:var(--soft)}
+::selection{background:var(--camel);color:var(--mid)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+:is(.top,footer,.ch,[data-view=home],[data-view=shop],.sheet.left,.lb) :focus-visible{outline-color:var(--bone)}
+#pPrice,.price,td,.qty span{font-variant-numeric:tabular-nums lining-nums}
+</style>
 </body>
 </html>
