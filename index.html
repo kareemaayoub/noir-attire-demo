@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noir Attire website demo</title>
+<meta name="claude:search" content="A clickable prototype of the Noir Attire online store with home, shop, three product pages, a size assistant side panel, bag drawer, checkout, order received, size guide and policy pages. Midnight and bone palette, serif wordmark, moody cloth photography. A working website mock-up made as a developer handoff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--mid:#0E1A2A;--navy:#1D2F4E;--bone:#EFEAE0;--camel:#BFA478;--ox:#5A2A2E;--seal:#CDB079;--ink:#0E1A2A;--soft:#3A4A63;--line:#CFC7B7;--pane:#E6DFD2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}img{display:block;max-width:100%}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
+.lab{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;border:0;background:var(--mid);color:var(--bone);cursor:pointer;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--camel);cursor:pointer;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.link:hover,.ul:hover{text-decoration-color:var(--ink)}
+.note{font-size:13px;color:var(--soft)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex:none}
+:focus-visible{outline:2px solid var(--camel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20M11 8v6M8 11h6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6L4 20z"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></symbol>
+</svg>
+
+<style>
+.demo{background:var(--pane);font-size:12px;text-align:center;padding:7px 16px;color:var(--soft)}
+.top{position:sticky;top:0;z-index:30;background:var(--mid);color:var(--bone)}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px}
+.top nav{display:flex;gap:28px}.top nav a,.top .r a,.top button{text-decoration:none;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.top nav a:hover{color:var(--camel)}
+.wm{text-align:center;text-decoration:none;line-height:.92;font-size:19px;letter-spacing:.3em;padding-left:.3em}
+.top .r{justify-self:end;display:flex;gap:18px;align-items:center}
+.menuBtn{display:none!important}
+@media(max-width:760px){.top nav{display:none}.menuBtn{display:inline-flex!important}.hideS{display:none}}
+</style>
+<div class="demo">Design demo for development. Photos and figures are placeholders. <a href="#handoff">Handoff notes</a></div>
+<header class="top"><div class="wrap">
+<div><button class="menuBtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><nav aria-label="Main"><a class="lab" href="#shop">Shop</a><a class="lab" href="#size-guide">Size guide</a><a class="lab" href="#contact">Contact</a></nav></div>
+<a href="#home" class="wm serif">NOIR<br>ATTIRE</a>
+<div class="r"><a href="#bag" id="bagLink" class="lab" aria-label="Bag"><svg class="i"><use href="#i-bag"/></svg><span class="hideS">Bag</span> <span id="bagN">(0)</span></a></div>
+</div></header>
+
+<main id="app">
+
+<style>
+.hero{position:relative;height:min(86vh,820px);background:var(--mid) url(./hero.jpg) center/cover;color:var(--bone)}
+.hero .cap{position:absolute;left:clamp(16px,4vw,48px);bottom:28px;display:flex;gap:28px;align-items:baseline}
+.hero .cap a{text-decoration:none;font-size:30px}.hero .cap a:hover{color:var(--camel)}
+.band{background:var(--mid);color:var(--bone);padding:120px 0;text-align:center}
+.band p{font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.ci{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--navy)}
+.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.ci img+img{opacity:0}.card:hover .ci img+img{opacity:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .serif{font-size:32px;font-weight:300}
+.sect{padding:96px 0 120px}
+.sect h2{font-size:44px;font-weight:400;margin:0 0 36px}
+</style>
+<section data-view="home">
+<div class="hero" role="img" aria-label="Window light across a dark wall, cloth below. Placeholder for the winter film.">
+<div class="cap serif"><a href="#n01">N°01</a><a href="#n02">N°02</a><a href="#n03">N°03</a></div>
+</div>
+<div class="wrap sect"><div class="grid3" data-grid></div></div>
+<div class="band"><div class="wrap"><p class="serif">Found, not advertised.</p></div></div>
+</section>
+
+<section data-view="shop" hidden>
+<div class="wrap sect"><h2 class="serif">Winter</h2><div class="grid3" data-grid></div></div>
+</section>
+
+<style>
+.pdp{display:flex;flex-wrap:wrap;align-items:flex-start}
+.gal{flex:999 1 560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.gal button{border:0;padding:0;cursor:zoom-in;aspect-ratio:3/4;position:relative;overflow:hidden;background:var(--navy)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal span{position:absolute;right:12px;bottom:12px;color:var(--bone);opacity:.8}
+.info{flex:1 1 360px;padding:44px clamp(16px,4vw,56px) 56px;display:flex;flex-direction:column;gap:18px;position:sticky;top:68px}
+.crumb{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--soft)}.crumb a{text-decoration:none}
+.info h1{margin:0;font-size:64px;line-height:1;font-weight:300}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sz{width:62px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:14px}
+.sz:hover{border-color:var(--camel)}
+.sz[aria-pressed=true]{background:var(--mid);color:var(--bone)}
+.sz.out{border-style:dashed;color:#7d8696;text-decoration:line-through}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.msg{font-size:13px;color:var(--ox);min-height:20px;margin:0}
+details{border-bottom:1px solid var(--line)}details:first-of-type{border-top:1px solid var(--line)}
+summary{padding:16px 0;cursor:pointer;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .25s}details[open] summary svg{transform:rotate(180deg)}
+details>div{padding:0 0 18px;font-size:14px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-weight:400;font-size:14px}th{font-weight:500}
+.notify{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.notify input{flex:1 1 180px;min-height:46px;border:0;border-bottom:1px solid var(--ink);background:transparent;font-size:16px}
+.mbar{display:none}
+@media(max-width:760px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal button{flex:0 0 88%;scroll-snap-align:start}.info{position:static;padding-bottom:110px}
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bone);border-top:1px solid var(--line);padding:10px 16px;gap:12px;align-items:center}.mbar .btn{min-height:48px}.mbar span{white-space:nowrap;font-size:14px}}
+</style>
+<section data-view="product" hidden>
+<div class="pdp">
+<div class="gal" id="gal" aria-label="Product images"></div>
+<div class="info">
+<div class="crumb"><a href="#shop">Shop</a><svg class="i" style="width:14px;height:14px"><use href="#i-right"/></svg><span id="pCrumb">N°02</span></div>
+<div class="row"><h1 class="serif" id="pName">N°02</h1><span id="pPrice">EGP —</span></div>
+<p style="margin:0" class="note" id="pFit">Cut with room for a knit. Take your usual size.</p>
+<div class="sizes" id="sizes" role="group" aria-label="Size"></div>
+<div class="links"><a class="link" href="#size-guide"><svg class="i"><use href="#i-ruler"/></svg>Size guide</a><button class="link" id="openFinder" style="font-weight:500">Find your size<svg class="i"><use href="#i-arrow"/></svg></button></div>
+<p class="msg" id="pMsg" aria-live="polite"></p>
+<button class="btn" id="addBtn"><svg class="i"><use href="#i-bag"/></svg>Add to bag</button>
+<div id="notifyBox" hidden>
+<p style="margin:0 0 6px;font-size:14px" id="notifyLabel">XL is sold out.</p>
+<form class="notify" id="notifyForm"><label class="note" for="nEmail" style="width:100%">Email us when it returns.</label><input id="nEmail" type="email" required placeholder="Email"><button class="btn ghost" style="width:auto;padding:0 20px;min-height:46px">Notify me</button></form>
+</div>
+<p class="note" style="margin:0" id="pModel">He is 183 cm. Wears M.</p>
+<div>
+<details><summary>Material and care<svg class="i"><use href="#i-down"/></svg></summary><div id="pMat">Composition and care from the tech pack.</div></details>
+<details id="mBox"><summary>Measurements<svg class="i"><use href="#i-down"/></svg></summary><div><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></div></details>
+<details><summary>Delivery and returns<svg class="i"><use href="#i-down"/></svg></summary><div>Cash on delivery. Open it with the courier before you pay. <a href="#shipping">Delivery</a> · <a href="#returns">Returns</a></div></details>
+</div>
+</div>
+</div>
+<div class="mbar"><span id="mbName">N°02 · EGP —</span><button class="btn" id="mbAdd">Add to bag</button></div>
+</section>
+
+<style>
+.page{max-width:1120px;margin:0 auto;padding:56px clamp(16px,4vw,48px) 96px;display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start}
+.page>.main{flex:999 1 480px;display:flex;flex-direction:column;gap:24px}
+.page>aside{flex:1 1 300px;background:var(--pane);padding:28px;display:flex;flex-direction:column;gap:14px;font-size:14px;position:sticky;top:90px}
+.page h1,.doc h1{margin:0;font-size:48px;line-height:1.05;font-weight:400}
+.line{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line img{width:96px;aspect-ratio:3/4;object-fit:cover;flex:none}
+.qty{display:flex;align-items:center;border:1px solid var(--ink)}
+.qty button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.qty span{width:26px;text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
+</style>
+<section data-view="bag" hidden>
+<div class="page">
+<div class="main"><h1 class="serif">Bag</h1><div data-lines></div><a href="#shop" class="link" style="align-self:flex-start"><svg class="i"><use href="#i-left"/></svg>Keep looking</a></div>
+<aside data-sum></aside>
+</div>
+</section>
+
+<style>
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.f input,.f select{min-height:46px;border:0;border-bottom:1px solid var(--ink);background:transparent;font-size:16px;color:var(--ink);border-radius:0}
+.f.bad input,.f.bad select{border-bottom-color:var(--ox)}
+.f .err{color:var(--ox);font-size:13px}
+.check{display:flex;align-items:center;gap:12px;font-size:14px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--mid)}
+.pay{border:1px solid var(--ink);padding:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.steps{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+</style>
+<section data-view="checkout" hidden>
+<div class="page">
+<form class="main" id="coForm" novalidate>
+<div class="steps"><a href="#bag">Bag</a><svg class="i" style="width:14px;height:14px"><use href="#i-right"/></svg><b style="font-weight:500;color:var(--ink)">Details</b><svg class="i" style="width:14px;height:14px"><use href="#i-right"/></svg><span>Done</span></div>
+<h1 class="serif">Checkout</h1>
+<div class="fields">
+<label class="f">Full name<input name="name" autocomplete="name" required><span class="err"></span></label>
+<label class="f">Mobile<input name="tel" autocomplete="tel" inputmode="tel" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX"><span class="err"></span></label>
+<label class="f">Email<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
+<label class="f">Second phone (optional)<input name="tel2" inputmode="tel"><span class="err"></span></label>
+<label class="f">Governorate<select name="gov" id="gov" required></select><span class="err"></span></label>
+<label class="f">Area<select name="area" id="area" required></select><span class="err"></span></label>
+</div>
+<label class="f">Address: street, building, floor, apartment<input name="addr" autocomplete="street-address" required><span class="err"></span></label>
+<label class="f">Landmark (optional)<input name="mark"><span class="err"></span></label>
+<label class="check"><input type="checkbox" name="remember">Remember my details on this phone</label>
+<div><p class="lab" style="margin:0 0 10px;color:var(--soft)">Payment</p><div class="pay"><span>Cash on delivery</span><span class="note">Open it before you pay</span></div></div>
+</form>
+<aside id="coSum"></aside>
+</div>
+</section>
+
+<style>
+.done{max-width:660px;margin:0 auto;padding:80px clamp(16px,4vw,48px) 96px;display:flex;flex-direction:column;gap:24px}
+.done h1{margin:0;font-size:72px;line-height:1;font-weight:300}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}.kv span:last-child{text-align:right}
+</style>
+<section data-view="received" hidden><div class="done" id="doneBox"></div></section>
+
+<style>
+.doc{max-width:760px;margin:0 auto;padding:64px clamp(16px,4vw,48px) 96px}
+.doc h2{font-size:30px;font-weight:400;margin:44px 0 10px}
+.doc p,.doc li{max-width:66ch}
+.doc ol,.doc ul{padding-left:20px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:16px 0 8px}
+.howto div{border:1px solid var(--line);padding:16px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.howto svg{stroke:var(--ink);fill:none;stroke-width:1.2;width:100%;height:110px}
+.howto svg .m{stroke:var(--ox);stroke-width:1.6}
+</style>
+<section data-view="size-guide" hidden>
+<div class="doc">
+<h1 class="serif">Size guide</h1>
+<p class="note">Every measurement is the garment laid flat. Compare with a piece you own.</p>
+<h2 class="serif">How to measure</h2>
+<div class="howto" id="howto"></div>
+<div id="sgTables"></div>
+<p>Unsure. <button class="link" data-wa>Ask us on WhatsApp<svg class="i"><use href="#i-chat"/></svg></button></p>
+</div>
+</section>
+
+<section data-view="returns" hidden>
+<div class="doc">
+<h1 class="serif">Returns and exchanges</h1>
+<p>Kept or sent back. Your choice.</p>
+<h2 class="serif">Changed your mind</h2>
+<p>Return or exchange within 7 days of delivery.</p>
+<h2 class="serif">Something wrong with it</h2>
+<p>Factory faults within 14 days of delivery.</p>
+<h2 class="serif">How it works</h2>
+<ol><li>Message us on WhatsApp with your order number.</li><li>Send one clear photo of the piece. Tags still on.</li><li>We book the courier pickup.</li><li>You pay the shipping one way.</li><li>Refunds for cash orders go by InstaPay.</li></ol>
+<p class="note">Policy text from Kareem. Wording to be confirmed before launch.</p>
+</div>
+</section>
+
+<section data-view="shipping" hidden>
+<div class="doc">
+<h1 class="serif">Delivery</h1>
+<h2 class="serif">Where and when</h2>
+<p>Across Egypt. Two to three working days.</p>
+<h2 class="serif">Paying</h2>
+<p>Cash on delivery. Open it with the courier. Then pay.</p>
+<h2 class="serif">Confirming</h2>
+<p>A WhatsApp message follows every order. Confirm it there. Unconfirmed orders close after 48 hours.</p>
+<h2 class="serif">Fee</h2>
+<p>Shown at checkout, by area, before you order.</p>
+</div>
+</section>
+
+<section data-view="privacy" hidden>
+<div class="doc">
+<h1 class="serif">Privacy</h1>
+<p>We keep what an order needs. Name, phone, email, address.</p>
+<p>Used to deliver and to reach you about your order.</p>
+<p>Never sold. Never shared beyond the courier.</p>
+<p>Size answers stay on your phone. They never reach us.</p>
+<p>No tracking cookies.</p>
+<p class="note">Full privacy text to be written with the lawyer.</p>
+</div>
+</section>
+
+<section data-view="contact" hidden>
+<div class="doc">
+<h1 class="serif">Contact</h1>
+<p>One person reads every message.</p>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:28px;max-width:420px">
+<button class="btn" data-wa><svg class="i"><use href="#i-chat"/></svg>WhatsApp</button>
+<p class="note" style="margin:0">+20 1X XXXX XXXX · Daily, 12 to 10 pm</p>
+<p class="note" style="margin:0">hello@noirattire.com</p>
+<a class="link" href="https://www.instagram.com/noirattire.eg/">Instagram, @noirattire.eg</a>
+</div>
+<p class="note" style="margin-top:40px">Number, email and hours are placeholders.</p>
+</div>
+</section>
+
+<style>.ho td,.ho th{vertical-align:top;padding:10px 12px 10px 0}</style>
+<section data-view="handoff" hidden>
+<div class="doc ho" style="max-width:1100px">
+<h1 class="serif">Handoff notes</h1>
+<p class="note">What clicks in this demo, and what the real site wires up. Full spec in the website brief.</p>
+<h2 class="serif">Pages</h2>
+<div style="overflow-x:auto"><table class="stack"><thead><tr><th>Page</th><th>Works in this demo</th><th>Wire for real</th></tr></thead><tbody id="hoRows"></tbody></table></div>
+<h2 class="serif">Rules for every page</h2>
+<table><tbody>
+<tr><td>Button words</td><td>Add to bag · Checkout · Sold out · Notify me · Size guide · Find your size · Place order</td></tr>
+<tr><td>Never</td><td>Pop-ups, countdowns, sale badges, strikethrough prices, reviews, star ratings, rotating promo bars, discount field at checkout</td></tr>
+<tr><td>Colours</td><td>Midnight #0E1A2A header, footer, hero. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
+<tr><td>Type</td><td>Cormorant Garamond for wordmark, N° numbers, titles. Inter for everything else. Labels 13px, medium, tracked capitals</td></tr>
+<tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
+<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr>
+<tr><td>Admin settings</td><td>Sizes, prices, stock, delivery fee per area, max pieces per order, stock hold time, few-left number (off by default)</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section data-view="404" hidden>
+<div class="doc" style="text-align:center;padding-block:140px">
+<h1 class="serif" style="font-size:64px;font-weight:300">Not here.</h1>
+<p>This page was never made, or moved.</p>
+<a class="link" href="#home">Back to the start</a>
+</div>
+</section>
+
+</main>
+
+<style>
+.pane{position:fixed;inset:0;z-index:40;display:flex;justify-content:flex-end;background:rgba(14,26,42,.55)}
+.pane[hidden]{display:none}
+.sheet{width:min(480px,100%);height:100%;overflow-y:auto;background:var(--bone);padding:26px clamp(16px,3vw,40px) 40px;display:flex;flex-direction:column;gap:18px;animation:in .3s ease}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+.sheet.left{margin-right:auto;background:var(--mid);color:var(--bone)}
+.bar{height:2px;background:var(--line)}.bar i{display:block;height:2px;background:var(--ink);transition:width .3s}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{min-height:118px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px;cursor:pointer;padding:8px}
+.opt:hover{border-color:var(--camel)}
+.opt[aria-pressed=true]{background:var(--mid);color:var(--bone);border-color:var(--mid)}
+.opt svg{stroke:currentColor;fill:none;stroke-width:1.4}
+.hw{display:flex;gap:12px}.hw label{flex:1}
+.big{font-size:76px;line-height:1;font-weight:300}
+.tag{font-size:12px;border:1px solid var(--ink);padding:4px 9px}
+.zone{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.zone b{width:78px;flex:none;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-top:2px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp div{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.cmp div.pick{border-color:var(--ink)}
+.why{background:var(--pane);padding:14px 16px;font-size:14px}
+.sheet .x{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;margin:-10px -10px -10px 0}
+.mnav a{display:block;font-size:34px;text-decoration:none;padding:6px 0}
+@media(max-width:600px){.pane.r{align-items:flex-end}.pane.r .sheet{height:auto;max-height:92vh;animation:up .3s ease}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.lb{position:fixed;inset:0;z-index:50;background:var(--mid);display:flex;align-items:center;justify-content:center}
+.lb[hidden]{display:none}
+.lb img{max-height:100vh;max-width:100vw;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:var(--bone);cursor:pointer;min-width:52px;min-height:52px;display:grid;place-items:center}
+.lb .c{top:12px;right:12px}.lb .p{left:8px;top:50%}.lb .n{right:8px;top:50%}
+.lb .k{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--bone);font-size:13px}
+</style>
+<div class="pane r" id="pane" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Find your size" id="sheet" tabindex="-1"></div></div>
+<div class="pane r" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Bag" id="drawerIn" tabindex="-1"></div></div>
+<div class="pane" id="mpane" hidden><div class="sheet left" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
+<div class="row"><span class="serif" style="letter-spacing:.3em;line-height:.92">NOIR<br>ATTIRE</span><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<nav class="mnav serif"><a href="#shop">Shop</a><a href="#n01">N°01</a><a href="#n02">N°02</a><a href="#n03">N°03</a></nav>
+<hr style="border-color:#2A3B57"><nav class="mnav" style="font-size:15px"><a href="#size-guide" style="font-size:15px">Size guide</a><a href="#shipping" style="font-size:15px">Delivery</a><a href="#returns" style="font-size:15px">Returns</a><a href="#contact" style="font-size:15px">Contact</a></nav>
+</div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image viewer"><img id="lbImg" alt=""><button class="c" data-lb="x" aria-label="Close"><svg class="i" style="width:26px;height:26px"><use href="#i-x"/></svg></button><button class="p" data-lb="-1" aria-label="Previous image"><svg class="i" style="width:30px;height:30px"><use href="#i-left"/></svg></button><button class="n" data-lb="1" aria-label="Next image"><svg class="i" style="width:30px;height:30px"><use href="#i-right"/></svg></button><span class="k" id="lbK"></span></div>
+
+<style>
+footer{background:var(--mid);color:var(--bone)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between;align-items:flex-start;padding-block:64px 40px}
+footer nav{display:grid;grid-template-columns:repeat(2,minmax(120px,auto));gap:10px 48px;font-size:14px}
+footer nav a{text-decoration:none;opacity:.85}footer nav a:hover{color:var(--camel);opacity:1}
+.seal{width:84px;height:84px;border-radius:50%;border:1px solid var(--seal);color:var(--seal);display:grid;place-items:center;font-size:11px;letter-spacing:.14em}
+.fb{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;opacity:.6;border-top:1px solid #2A3B57;padding-top:20px}
+</style>
+<footer><div class="wrap">
+<div style="display:flex;gap:28px;align-items:center"><div class="seal" title="Seal placeholder">SEAL</div><span class="serif" style="font-size:22px;letter-spacing:.3em;line-height:.92">NOIR<br>ATTIRE</span></div>
+<nav aria-label="Footer"><a href="#shop">Shop</a><a href="#size-guide">Size guide</a><a href="#shipping">Delivery</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/noirattire.eg/">Instagram</a><a href="#handoff">Handoff notes</a></nav>
+<div class="fb"><span>Noir Attire</span><span>Cash on delivery across Egypt</span></div>
+</div></footer>
+
+<script>
+{
+const P={
+n01:{n:'N°01',sizes:['XS','S','M','L'],out:['L'],model:'She is 172 cm. Wears S.',kind:'coat',mat:'Cotton gabardine shell. Viscose lining. Horn buttons. Dry clean.',m:[['Chest (pit to pit)',54,56,58,60],['Length',104,106,108,110],['Shoulder',40,41,42,43],['Sleeve',60,61,62,63]]},
+n02:{n:'N°02',sizes:['S','M','L','XL'],out:['XL'],model:'He is 183 cm. Wears M.',kind:'jacket',mat:'Water-resistant cotton shell. Cotton check lining. Metal zip. Cold wash.',m:[['Chest (pit to pit)',56,59,62,65],['Length',66,68,70,72],['Shoulder',45,47,49,51],['Sleeve',63,64,65,66]]},
+n03:{n:'N°03',sizes:['S','M','L','XL'],out:[],model:'He is 183 cm. Wears M.',kind:'knit',mat:'Heavyweight knit. Metal zip. Hand wash cold. Dry flat.',m:[['Chest (pit to pit)',54,57,60,63],['Length',68,70,72,74],['Shoulder',46,48,50,52],['Sleeve',62,63,64,65]]}};
+const IM=k=>['a','b','c','d'].map(s=>`./${k}-${s}.jpg`);
+const ALT=['The cloth in window light','Folds in side light','Close-up of the weave','Close-up of the label'];
+const GOV={Alexandria:{fee:85,areas:['Roushdy','Smouha','Sporting','Miami','Gleem']},Cairo:{fee:95,areas:['Zamalek','Maadi','Heliopolis','New Cairo']},Giza:{fee:95,areas:['Dokki','Mohandessin','Sheikh Zayed','6th of October']}};
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+let bag=[];try{bag=JSON.parse(sessionStorage.getItem('noirBag')||'[]')}catch(e){}
+let cur='n02',sel=null,ans={},step=0,order=null,lbI=0,lastFocus=null;
+const save=()=>{try{sessionStorage.setItem('noirBag',JSON.stringify(bag))}catch(e){}};
+
+$$('[data-grid]').forEach(g=>g.innerHTML=Object.entries(P).map(([k,p])=>`<a class="card" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="note">EGP —</span></div></a>`).join(''));
+
+const views=['home','shop','bag','checkout','received','size-guide','returns','shipping','privacy','contact','handoff'];
+function show(v){$$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);closeAll();window.scrollTo(0,0)}
+function route(){
+  const h=location.hash.slice(1)||'home';
+  if(P[h]){cur=h;sel=null;renderProduct();show('product');return}
+  if(h==='bag'){renderBag($('[data-view=bag] [data-lines]'),$('[data-view=bag] [data-sum]'));return show('bag')}
+  if(h==='checkout'){if(!bag.length){location.hash='bag';return}renderSum();return show('checkout')}
+  if(h==='received'){if(!order){location.hash='home';return}renderDone();return show('received')}
+  show(views.includes(h)?h:'404');
+}
+
+function renderProduct(){
+  const p=P[cur];
+  $('#pName').textContent=p.n;$('#pCrumb').textContent=p.n;$('#pModel').textContent=p.model;$('#pMat').textContent=p.mat;$('#mbName').textContent=p.n+' · EGP —';
+  $('#pMsg').textContent='';$('#notifyBox').hidden=true;$('#addBtn').innerHTML=ic('bag')+'Add to bag';
+  $('#gal').innerHTML=IM(cur).map((src,i)=>`<button data-i="${i}" aria-label="Open image: ${ALT[i]}"><img src="${src}" alt="${ALT[i]}" ${i>1?'loading="lazy"':''}><span>${ic('zoom')}</span></button>`).join('');
+  $('#sizes').innerHTML=p.sizes.map(s=>`<button class="sz${p.out.includes(s)?' out':''}" aria-pressed="false" data-s="${s}" aria-label="${s}${p.out.includes(s)?', sold out':''}">${s}</button>`).join('');
+  $('#mTable').innerHTML='<tr><th></th>'+p.sizes.map(s=>`<th>${s}</th>`).join('')+'</tr>'+p.m.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+}
+$('#sizes').addEventListener('click',e=>{
+  const b=e.target.closest('.sz');if(!b)return;const s=b.dataset.s,p=P[cur];
+  if(p.out.includes(s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
+  sel=s;$('#notifyBox').hidden=true;$('#pMsg').textContent='';markSel();
+});
+function markSel(){$$('.sz').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sel))}
+$('#notifyForm').addEventListener('submit',e=>{e.preventDefault();$('#notifyBox').innerHTML='<p class="note" style="margin:0">Noted. One email when it returns. Nothing else.</p>'});
+function add(){
+  if(!sel){$('#pMsg').textContent='Choose a size first.';$('#sizes').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const f=bag.find(i=>i.k===cur&&i.s===sel);
+  if(f){if(f.q>=2){$('#pMsg').textContent='Two per size, per order.';return}f.q++}else bag.push({k:cur,s:sel,q:1});
+  save();count();openDrawer();
+}
+$('#addBtn').addEventListener('click',add);$('#mbAdd').addEventListener('click',add);
+function count(){$('#bagN').textContent=`(${bag.reduce((a,i)=>a+i.q,0)})`}
+
+function renderBag(lines,sum,compact){
+  if(!bag.length){lines.innerHTML=`<p class="note">Your bag is empty.</p><a class="btn ghost" href="#shop">Shop</a>`;sum.hidden=true;sum.innerHTML='';return}
+  sum.hidden=false;
+  lines.innerHTML=bag.map((i,x)=>`<div class="line"><img src="${IM(i.k)[0]}" alt="${P[i.k].n}"><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="row"><a href="#${i.k}" class="serif" style="font-size:26px;text-decoration:none">${P[i.k].n}</a><span>EGP —</span></div><span class="note">Size ${i.s}</span><div style="display:flex;gap:16px;align-items:center;margin-top:auto"><div class="qty"><button aria-label="One less" data-d="-1" data-x="${x}">${ic('minus')}</button><span>${i.q}</span><button aria-label="One more" data-d="1" data-x="${x}">${ic('plus')}</button></div><button class="link" data-rm="${x}">Remove</button></div></div></div>`).join('');
+  sum.innerHTML=`<div class="row"><span>Pieces</span><span>${bag.reduce((a,i)=>a+i.q,0)}</span></div><div class="row note"><span>Delivery</span><span>At checkout</span></div><hr><p class="note" style="margin:0">Cash on delivery. Open it with the courier before you pay.</p><a class="btn" href="#checkout">Checkout</a>${compact?'<a class="btn ghost" href="#bag">View bag</a>':''}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-d],[data-rm]');if(!b)return;
+  if(b.dataset.rm!==undefined)bag.splice(+b.dataset.rm,1);
+  else{const i=bag[+b.dataset.x];i.q=Math.min(2,i.q+(+b.dataset.d));if(i.q<1)bag.splice(+b.dataset.x,1)}
+  save();count();
+  if(!$('#drawer').hidden)fillDrawer();else renderBag($('[data-view=bag] [data-lines]'),$('[data-view=bag] [data-sum]'));
+});
+
+/* panels */
+function openPane(id){lastFocus=document.activeElement;closeAll();$(id).hidden=false;document.body.style.overflow='hidden';$(id+' .sheet').focus()}
+function closeAll(){['#pane','#drawer','#mpane','#lb'].forEach(i=>$(i).hidden=true);document.body.style.overflow=''}
+function closeOne(){closeAll();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$$('.pane').forEach(p=>p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-close]'))closeOne()}));
+document.addEventListener('keydown',e=>{
+  if(!$('#lb').hidden){if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1)}
+  if(e.key==='Escape')closeOne();
+});
+$('#menuBtn').addEventListener('click',()=>openPane('#mpane'));
+$('#mpane').addEventListener('click',e=>{if(e.target.closest('a'))closeAll()});
+function fillDrawer(){
+  const d=$('#drawerIn');
+  d.innerHTML=`<div class="row"><span class="lab">Bag ${$('#bagN').textContent}</span><button class="x" data-close aria-label="Close">${ic('x')}</button></div><div data-l></div><div data-s style="display:flex;flex-direction:column;gap:12px"></div>`;
+  renderBag(d.querySelector('[data-l]'),d.querySelector('[data-s]'),true);
+}
+function openDrawer(){fillDrawer();openPane('#drawer')}
+$('#bagLink').addEventListener('click',e=>{if(location.hash!=='#bag'&&location.hash!=='#checkout'){e.preventDefault();openDrawer()}});
+$('#drawer').addEventListener('click',e=>{if(e.target.closest('a[href]'))closeAll()});
+
+/* lightbox */
+$('#gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lbI=+b.dataset.i;lastFocus=b;lbShow();$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lb .c').focus()});
+function lbShow(){const s=IM(cur);$('#lbImg').src=s[lbI];$('#lbImg').alt=ALT[lbI];$('#lbK').textContent=`${lbI+1} / ${s.length}`}
+function lbGo(d){lbI=(lbI+d+4)%4;lbShow()}
+$('#lb').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b){if(e.target.id==='lb')closeOne();return}if(b.dataset.lb==='x')closeOne();else lbGo(+b.dataset.lb)});
+
+/* whatsapp placeholder */
+document.addEventListener('click',e=>{if(e.target.closest('[data-wa]')){const t=e.target.closest('[data-wa]');const o=t.innerHTML;t.innerHTML='Opens WhatsApp chat on the real site';setTimeout(()=>t.innerHTML=o,1800)}});
+
+/* checkout */
+const gov=$('#gov'),area=$('#area');
+gov.innerHTML='<option value="">Choose</option>'+Object.keys(GOV).map(g=>`<option>${g}</option>`).join('');
+function fillAreas(){area.innerHTML='<option value="">Choose</option>'+(GOV[gov.value]?.areas||[]).map(a=>`<option>${a}</option>`).join('');renderSum()}
+gov.addEventListener('change',fillAreas);fillAreas();
+function renderSum(){
+  const fee=GOV[gov.value]?.fee;
+  $('#coSum').innerHTML=bag.map(i=>`<div class="row"><span>${P[i.k].n} · ${i.s} × ${i.q}</span><span>EGP —</span></div>`).join('')+`<div class="row note"><span>Delivery${gov.value?' to '+esc(gov.value):''}</span><span>${fee?'EGP '+fee:'Choose governorate'}</span></div><hr><div class="row" style="font-weight:500"><span>Total</span><span>EGP —</span></div><p class="note" style="margin:0">Arrives in 2 to 3 working days. We confirm on WhatsApp first.</p><button class="btn" form="coForm" type="submit">Place order</button><p class="note" style="margin:0">Sample delivery fees.</p>`;
+}
+const clr=e=>{const f=e.target.closest('.f');if(f&&e.target.checkValidity()){f.classList.remove('bad');f.querySelector('.err').textContent=''}};
+$('#coForm').addEventListener('input',clr);$('#coForm').addEventListener('change',clr);
+$('#coForm').addEventListener('submit',e=>{
+  e.preventDefault();let ok=true;
+  e.target.querySelectorAll('.f').forEach(f=>{
+    const el=f.querySelector('input,select'),er=f.querySelector('.err'),bad=!el.checkValidity();
+    f.classList.toggle('bad',bad);er.textContent=bad?(el.name==='tel'?'Use an 11-digit mobile, starting 01.':el.validity.typeMismatch?'Check the email.':'Needed.'):'';
+    if(bad&&ok){el.focus();ok=false}
+  });
+  if(!ok)return;
+  const fd=new FormData(e.target);
+  order={id:'NA-'+Math.random().toString(36).slice(2,6).toUpperCase(),items:bag.slice(),addr:`${fd.get('addr')}, ${fd.get('area')}, ${fd.get('gov')}`,name:fd.get('name')};
+  bag=[];save();count();e.target.reset();fillAreas();location.hash='received';
+});
+function renderDone(){
+  $('#doneBox').innerHTML=`<span class="lab" style="color:var(--soft)">Order ${order.id}</span><h1 class="serif">Received.</h1><p class="serif" style="font-size:26px;margin:0;line-height:1.3">A WhatsApp message follows shortly. Confirm it there.</p><div><div class="kv"><span class="note">Pieces</span><span>${order.items.map(i=>`${P[i.k].n} · ${i.s} × ${i.q}`).join('<br>')}</span></div><div class="kv"><span class="note">Payment</span><span>Cash on delivery</span></div><div class="kv"><span class="note">To</span><span>${esc(order.addr)}</span></div><div class="kv"><span class="note">Arriving</span><span>In 2 to 3 working days</span></div></div><ol style="margin:0;padding-left:18px;font-size:15px"><li>Confirm on WhatsApp within 48 hours.</li><li>The courier calls before arriving.</li><li>Open it with the courier. Then pay.</li></ol><p class="note" style="margin:0">A copy is in your email.</p><a href="#shop" class="link" style="align-self:flex-start">${ic('left')}Back to the shop</a>`;
+}
+
+/* size guide page */
+const mDraw=(lbl,path,m)=>`<div><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M50 14l-30 14 6 22 14-6v58h80V44l14 6 6-22-30-14c-4 8-14 12-30 12S54 22 50 14z"/><path class="m" d="${m}"/></svg><b style="font-weight:500">${lbl}</b><span class="note">${path}</span></div>`;
+$('#howto').innerHTML=mDraw('Chest','Pit to pit, straight across.','M42 48h76')+mDraw('Length','Top of shoulder to hem.','M62 18v84')+mDraw('Shoulder','Seam to seam, across the back.','M50 16h60')+mDraw('Sleeve','Shoulder seam to cuff.','M112 18l22 30');
+$('#sgTables').innerHTML=Object.values(P).map(p=>`<h2 class="serif">${p.n}</h2><div style="overflow-x:auto"><table><tr><th></th>${p.sizes.map(s=>`<th>${s}</th>`).join('')}</tr>${p.m.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')+'<p class="note">Sample figures until the tech packs are final.</p>';
+
+/* size assistant: demo logic only */
+const fig=w=>`<svg width="56" height="64" viewBox="0 0 72 80" aria-hidden="true"><circle cx="36" cy="14" r="9"/><path d="M36 23v6M${36-w} 32h${2*w}M${36-w} 32l${w>20?14:w>14?6:2} 44M${36+w} 32l-${w>20?14:w>14?6:2} 44"/></svg>`;
+function steps(){const k=P[cur].kind;return[
+  {id:'hw',t:'Height and weight.'},
+  {id:'sh',t:'Your shoulders.',o:[['narrow','Narrow',fig(12)],['average','Average',fig(18)],['broad','Broad',fig(26)]],hint:'Think of jackets you own. Tight across the back means broad.'},
+  {id:'ws',t:'Where your weight sits.',o:[['upper','Upper body'],['even','Even'],['lower','Lower body']]},
+  {id:'bd',t:'Your build.',o:[['torso','Longer torso'],['even','Even'],['legs','Longer legs']]},
+  k==='knit'?{id:'fp',t:'How you like it.',o:[['close','Close'],['cut','As cut'],['easy','Easy']]}:{id:'ov',t:'Usually worn over.',o:[['shirt','A shirt'],['knit','A knit']]},
+  ...(k==='knit'?[{id:'fr',t:'You usually buy.',o:[['men',"Men's sizes"],['women',"Women's sizes"]]}]:[])
+]}
+$('#openFinder').addEventListener('click',()=>{step=ans.h?1:0;drawStep();openPane('#pane')});
+function head(n,t){return`<div class="row"><span class="lab" style="color:var(--soft)">Find your size · ${P[cur].n}</span><button class="x" data-close aria-label="Close">${ic('x')}</button></div><div class="bar"><i style="width:${Math.round(n/t*100)}%"></i></div>`}
+function drawStep(){
+  const S=steps();if(step>=S.length)return drawResult();
+  const s=S[step];let body='';
+  if(s.id==='hw')body=`<div class="hw"><label class="f">Height (cm)<input id="h" inputmode="decimal" value="${ans.h||''}"></label><label class="f">Weight (kg)<input id="w" inputmode="decimal" value="${ans.w||''}"></label></div><p class="msg" id="hwMsg"></p><p class="note" style="margin:0">Your answers stay on this device.</p><button class="btn" data-a="next">Next</button>`;
+  else body=`<div class="opts${s.o.length===2?' two':''}">${s.o.map(o=>`<button class="opt" aria-pressed="${ans[s.id]===o[0]}" data-v="${o[0]}">${o[2]||''}${o[1]}</button>`).join('')}</div>${s.hint?`<p class="note" style="margin:0">${s.hint}</p>`:''}<div class="row"><button class="link" data-a="back">${ic('left')}Back</button><button class="link" data-a="skip">Skip</button></div>`;
+  $('#sheet').innerHTML=head(step+1,S.length+1)+`<span class="note">${step+1} of ${S.length}</span><h2 class="serif" style="margin:0;font-size:34px;font-weight:400">${s.t}</h2>`+body;
+}
+$('#sheet').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.dataset.close!==undefined)return;const a=b.dataset.a,S=steps();
+  if(a==='back'){step=Math.max(0,step-1);return drawStep()}
+  if(a==='skip'){delete ans[S[step].id];step++;return drawStep()}
+  if(a==='again'){step=0;return drawStep()}
+  if(a==='pick'){sel=b.dataset.s;closeOne();markSel();$('#pMsg').textContent='';return}
+  if(a==='next'){
+    const h=parseFloat(String($('#h').value).replace(',','.')),w=parseFloat(String($('#w').value).replace(',','.'));
+    if(!(h>0&&w>0)){$('#hwMsg').textContent='Height and weight, in numbers.';return}
+    ans.h=h<3?Math.round(h*100):h;ans.w=w;step++;return drawStep();
+  }
+  if(b.dataset.v){ans[S[step].id]=b.dataset.v;step++;drawStep()}
+});
+function drawResult(){
+  const p=P[cur],avail=p.sizes,{h,w}=ans;
+  const skipped=['sh','ws','bd'].filter(k=>!ans[k]).length;
+  let html=head(1,1);
+  if(h<150||h>200||w<40||w>130||skipped>=2){
+    html+=`<span class="note">${h} cm · ${w} kg</span><span class="serif big" style="font-size:54px">No size yet</span><span class="tag" style="align-self:flex-start">Ask us</span><p class="serif" style="font-size:23px;margin:0;line-height:1.3">We cannot place you with confidence. We would rather tell you now.</p><div class="why">A person reads your answers. We reply the same day.</div><button class="btn" data-wa>${ic('chat')}Send answers on WhatsApp</button><p class="note" style="margin:0">Nothing is sent until you tap.</p><button class="link" data-a="again">Change answers</button>`;
+    $('#sheet').innerHTML=html;return;
+  }
+  const fem=p.kind==='coat'||ans.fr==='women',bmi=w/((h/100)**2);
+  let score=1+(bmi-(fem?21.5:23))/3+(h-(fem?166:178))/20;
+  if(ans.sh==='broad')score+=.4;if(ans.sh==='narrow')score-=.4;
+  if(ans.ws==='upper')score+=.15;if(ans.ws==='lower')score-=.1;
+  if(ans.ov==='knit')score+=.1;if(ans.fp==='easy')score+=.4;if(ans.fp==='close')score-=.4;
+  const max=avail.length-1,idx=Math.min(max,Math.max(0,Math.round(score))),frac=score-Math.floor(score);
+  const between=score>0&&score<max&&frac>.35&&frac<.65;
+  const lo=avail[Math.floor(Math.max(0,Math.min(max-1,score)))],hi=avail[Math.min(max,Math.floor(Math.max(0,score))+1)];
+  const pickS=between?(ans.sh==='broad'?hi:lo):avail[idx],sold=p.out.includes(pickS);
+  const desc=`${h} cm · ${w} kg${ans.sh?' · '+ans.sh+' shoulders':''}`;
+  const hem=p.kind==='coat'?(h<162?'Lands mid-calf on you.':h>174?'Lands at the knee on you.':'Lands just below the knee.'):p.kind==='jacket'?(ans.bd==='torso'?'Sits just above the belt line.':'Sits at the belt line.'):'Sits at the hip.';
+  if(between){
+    html+=`<span class="note">${desc}</span><div style="display:flex;gap:14px;align-items:center"><span class="serif big">${lo} or ${hi}</span><span class="tag">Between two</span></div><p class="serif" style="font-size:24px;margin:0">${ans.sh==='broad'?'Your shoulders decide it.':'Both work. Choose by how you wear it.'}</p><div class="cmp"><div class="${pickS===lo?'pick':''}"><span class="serif" style="font-size:28px">${lo}</span><span>Shoulder sits close.</span><span>Snug over a knit.</span></div><div class="${pickS===hi?'pick':''}"><span class="serif" style="font-size:28px">${hi}</span><span>Shoulder sits clean.</span><span>Room for a knit.</span></div></div><div class="zone"><b>Hem</b><span>${hem}</span></div><div class="why">We would choose ${pickS}. ${ans.sh==='broad'?'Shoulders cannot be altered. Sleeves can.':'It follows the cut as designed.'}</div>`;
+  } else {
+    html+=`<span class="note">${desc}</span><div style="display:flex;gap:14px;align-items:center"><span class="serif big">${pickS}</span><span class="tag">Clear</span></div><p class="serif" style="font-size:24px;margin:0">${pickS} sits right on you.</p><div><div class="zone"><b>Shoulder</b><span>The seam lands on your shoulder.</span></div><div class="zone"><b>Chest</b><span>${ans.ov==='knit'||p.kind==='knit'?'Room for a knit underneath.':'Clean over a shirt.'}</span></div><div class="zone"><b>Sleeve</b><span>Ends at the wrist bone.</span></div><div class="zone"><b>Hem</b><span>${hem}</span></div></div><div class="why">Every zone falls inside ${pickS}.</div>`;
+  }
+  html+=sold?`<p class="msg">${pickS} is gone. We would wait for it.</p>`:`<button class="btn" data-a="pick" data-s="${pickS}">Back to sizes, ${pickS} marked</button>`;
+  html+=`<div class="row"><button class="link" data-a="again">Change answers</button><button class="link" data-wa>${ic('chat')}Ask us</button></div><p class="note" style="margin:0">Demo logic. The real sizing file replaces it.</p>`;
+  $('#sheet').innerHTML=html;
+}
+
+const rows=[
+['Home','Hero, product cards with second photo on hover, menu, bag drawer.','Winter film in the hero, muted loop, still frame first. Products and prices from admin.'],
+['Shop','All pieces in one grid.','Order of pieces set in admin.'],
+['Product','Photo zoom with arrows, size select, sold-out size opens Notify me, add to bag opens the drawer, two per size, folding sections, pinned Add to bag on phones.','Stock per size, prices, photos, film, measurements, material and fit line from admin. Notify me sends one email on restock.'],
+['Find your size','Six questions, Clear, Between two and Ask us results, marks the size.','Runs in the browser only. Swap demo logic for the sizing data file Claude supplies. WhatsApp opens with answers prefilled. Save recommended size and confidence on the order.'],
+['Bag','Drawer and full page, quantity, remove, empty state, kept for the visit.','Hold stock a few minutes during checkout.'],
+['Checkout','Governorate sets areas and fee, required fields, Egyptian mobile check, errors in place.','Real areas and fees from admin. Remember-me on the device only. Pixels fire on purchase. No discount field.'],
+['Order received','Order number, summary, next steps.','Order email. WhatsApp confirmation with Confirm, Change order, Ask about the size. Auto-cancel after 48 hours.'],
+['Size guide, Delivery, Returns, Privacy, Contact','Full pages with sample text.','Final policy text from Kareem and the lawyer.'],
+['Admin (not in demo)','None.','Products, stock, orders, customer book with CSV export, return log with photos, packing photos per order, discount codes off by default, settings, reports.']];
+$('#hoRows').innerHTML=rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+count();addEventListener('hashchange',route);route();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table'),h=t.tHead?t.tHead.rows[0]:null;c.dataset.l=h&&h.cells[i]?h.cells[i].textContent:''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}</style>
+</body>
+</html>
