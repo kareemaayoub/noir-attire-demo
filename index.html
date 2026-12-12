@@ -6,7 +6,7 @@
 <title>Noir Attire website demo</title>
 <meta name="claude:search" content="A clickable prototype of the Noir Attire online store with home, shop, three product pages, a size assistant side panel, bag drawer, checkout, order received, size guide and policy pages. Midnight and bone palette, serif wordmark, moody cloth photography. A working website mock-up made as a developer handoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--mid:#0E1A2A;--navy:#1D2F4E;--bone:#EFEAE0;--camel:#BFA478;--ox:#5A2A2E;--seal:#CDB079;--ink:#0E1A2A;--soft:#3A4A63;--line:#CFC7B7;--pane:#E6DFD2}
 *{box-sizing:border-box;min-width:0}
@@ -25,7 +25,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="t-c">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
@@ -55,7 +55,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 <div class="demo">Design demo for development. Photos and figures are placeholders. <a href="#handoff">Handoff notes</a></div>
 <header class="top"><div class="wrap">
 <div><button class="menuBtn" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button><nav aria-label="Main"><a class="lab" href="#shop">Shop</a><a class="lab" href="#size-guide">Size guide</a><a class="lab" href="#early">Early access</a></nav></div>
-<a href="#home" class="wm serif">NOIR<br>ATTIRE</a>
+<a href="#home" class="wm serif" aria-label="Noir Attire, home"><span class="wn">NOIR</span><span class="wa">ATTIRE</span></a>
 <div class="r"><a href="#bag" id="bagLink" class="lab" aria-label="Bag"><svg class="i"><use href="#i-bag"/></svg><span class="hideS">Bag</span> <span id="bagN">(0)</span></a></div>
 </div></header>
 
@@ -91,7 +91,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 .ea{padding:clamp(80px,10vw,140px) 20px;text-align:center;border-top:1px solid var(--line)}
 .ea h2{font-size:clamp(34px,4vw,48px);font-weight:400;margin:0 0 12px}
 .ea form{max-width:440px;margin:32px auto 0;display:flex;flex-direction:column;gap:14px;text-align:left}
-.ea .sur{border-bottom-color:var(--ink)}.ea .sur input{color:var(--ink)}.ea .sur input::placeholder{color:#6b7587}.ea .sur button{color:var(--ink)}
+.ea .sur{border-bottom-color:var(--ink)}.ea .sur input{color:var(--ink)}.ea .sur input::placeholder{color:#4c566a}.ea .sur button{color:var(--ink)}
 .ea .sc{opacity:1}.ea .sc input{accent-color:var(--mid)}
 .phase{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center;padding:18px 16px;font-size:12px;color:var(--soft);border-top:1px solid var(--line)}
 .phase button{border:1px solid var(--line);background:none;min-height:36px;padding:0 14px;font-size:12px;cursor:pointer;color:var(--ink)}
@@ -105,7 +105,6 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 <div data-ph="before">
 <div class="ch film" data-handoff="Before the drop: Seed film, then the skit in skit week">
 <div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the Seed film, then the skit."></div>
-<span class="tagf">Film</span>
 <div class="reg"><span class="lab">Winter</span><p class="serif" style="font-size:clamp(28px,3.4vw,40px);margin:0;font-weight:300">The next release reaches this list first.</p>
 <form class="su-form" novalidate><div class="sur"><label class="vh" for="bEmail">Email</label><input id="bEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form></div>
 </div>
@@ -113,7 +112,6 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 <div data-ph="live">
 <div class="ch film" data-handoff="Drop live: the skit film">
 <div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the skit film."></div>
-<span class="tagf">Film</span>
 <div class="cap"><span class="lab">Winter</span><a href="#shop" class="lab go">Shop</a></div>
 </div>
 <div class="wrap row1"><div class="grid3" data-grid></div></div>
@@ -130,7 +128,7 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 <form class="su-form" novalidate><div class="sur"><label class="vh" for="aEmail">Email</label><input id="aEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form>
 </div>
 </div>
-<div class="phase" role="group" aria-label="Demo only. Home page state"><span>Demo only. Home page:</span><button data-phase="before">Before the drop</button><button data-phase="live">Drop live</button><button data-phase="after">Sold out</button></div>
+
 </section>
 
 <section data-view="shop" hidden>
@@ -178,7 +176,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <div id="colBox" hidden style="margin:0 0 22px"><p class="lab" style="margin:0 0 10px">Colour</p><div class="cols" id="cols" role="group" aria-label="Colour"></div><p class="note" id="colMat" style="margin:10px 0 0"></p></div>
 <p class="note" id="pFit">Cut with room for a knit. Take your usual size.</p>
 <div class="sizes" id="sizes" role="group" aria-label="Size"></div>
-<div class="links"><a class="lab ul" href="#size-guide">Size guide</a><button class="lab ul" id="openFinder">Find your size</button></div>
+<div class="links"><a class="ul" href="#size-guide">Size guide</a><button class="ul" id="openFinder">Find your size</button></div>
 <p class="msg" id="pMsg" aria-live="polite"></p>
 <button class="btn" id="addBtn">Add to bag</button>
 <div id="notifyBox" hidden>
@@ -334,6 +332,8 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <div class="doc ho" style="max-width:1100px">
 <h1 class="serif">Handoff notes</h1>
 <p class="note">What clicks in this demo, and what the real site wires up. Full spec in the website brief.</p>
+<div class="phase" role="group" aria-label="Demo only. Home page state"><span>Home page state:</span><button data-phase="before">Before the drop</button><button data-phase="live">Drop live</button><button data-phase="after">Sold out</button></div>
+<div class="tsw" role="group" aria-label="Type setup"><span>Type:</span><button data-type="t-c">C. Garamond + Helvetica</button><button data-type="t-a">A. Cormorant + Inter</button><button data-type="t-b">B. Helvetica only</button></div>
 <h2 class="serif">Pages</h2>
 <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Page</th><th>Works in this demo</th><th>Wire for real</th></tr></thead><tbody id="hoRows"></tbody></table></div>
 <h2 class="serif">Rules for every page</h2>
@@ -341,9 +341,9 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <tr><td>Button words</td><td>Add to bag · Checkout · Sold out · Notify me · Size guide · Find your size · Place order</td></tr>
 <tr><td>Never</td><td>Pop-ups, countdowns, sale badges, strikethrough prices, reviews, star ratings, rotating promo bars, discount field at checkout</td></tr>
 <tr><td>Colours</td><td>Midnight #0E1A2A header, footer, hero. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
-<tr><td>Type</td><td>Cormorant Garamond for wordmark, N° numbers, titles. Inter for everything else. Labels 13px, medium, tracked capitals</td></tr>
+<tr><td>Type</td><td>EB Garamond for N° numbers, names and titles. Helvetica Neue (system) for everything else, sentence case, no tracking. Wordmark stays the logo file, never retyped</td></tr>
 <tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
-<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr>
+<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Left out until the real seal file exists. Then small, in the footer only</td></tr>
 <tr><td>Admin settings</td><td>Sizes, prices, stock, delivery fee per area, max pieces per order, stock hold time, few-left number (off by default)</td></tr>
 </tbody></table>
 </div>
@@ -410,7 +410,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <div class="pane r" id="pane" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Find your size" id="sheet" tabindex="-1"></div></div>
 <div class="pane r" id="drawer" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Bag" id="drawerIn" tabindex="-1"></div></div>
 <div class="pane" id="mpane" hidden><div class="sheet left" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
-<div class="row"><span class="serif" style="letter-spacing:.3em;line-height:.92">NOIR<br>ATTIRE</span><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="row"><span class="wm serif"><span class="wn">NOIR</span><span class="wa">ATTIRE</span></span><button class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
 <nav class="mnav serif"><a href="#shop">Shop</a><a href="#early">Early access</a></nav>
 <hr style="border-color:#2A3B57"><nav class="mnav" style="font-size:15px"><a href="#size-guide" style="font-size:15px">Size guide</a><a href="#shipping" style="font-size:15px">Delivery</a><a href="#returns" style="font-size:15px">Returns</a><a href="#contact" style="font-size:15px">Contact</a></nav>
 </div></div>
@@ -426,7 +426,7 @@ footer nav a{text-decoration:none;opacity:.85}footer nav a:hover{color:var(--cam
 </style>
 <footer><div class="wrap">
 <form class="su su-form" novalidate><p class="lab" style="margin:0">Early access</p><p style="margin:0">The next release reaches this list first.</p><div class="sur"><label class="vh" for="fEmail">Email</label><input id="fEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form>
-<div style="display:flex;gap:28px;align-items:center"><div class="seal" title="Seal placeholder">SEAL</div><span class="serif" style="font-size:22px;letter-spacing:.3em;line-height:.92">NOIR<br>ATTIRE</span></div>
+<span class="wm serif fwm"><span class="wn">NOIR</span><span class="wa">ATTIRE</span></span>
 <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#size-guide">Size guide</a><a href="#shipping">Delivery</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/noirattire.eg/">Instagram</a><a href="#handoff">Handoff notes</a></nav>
 <div class="fb"><span>Noir Attire</span><span>Cash on delivery across Egypt</span></div>
 </div></footer>
@@ -449,7 +449,7 @@ let cur='n02',col=null,sel=null,ans={},step=0,order=null,lbI=0,lastFocus=null;
 const isOut=(p,s)=>phase==='after'||p.out.includes(s);
 const save=()=>{try{sessionStorage.setItem('noirBag',JSON.stringify(bag))}catch(e){}};
 
-function cards(){$$('[data-grid]').forEach(g=>g.innerHTML=Object.entries(P).map(([k,p])=>`<a class="card" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="note">${phase==='after'?'Sold out':'EGP —'}</span></div><span class="note cut">${p.cut}'s cut${p.col?' · '+p.col.length+' colours':''}</span></a>`).join(''))}
+function cards(){$$('[data-grid]').forEach(g=>g.innerHTML=Object.entries(P).map(([k,p])=>`<a class="card" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="price">${phase==='after'?'Sold out':'EGP —'}</span></div><span class="cut">${p.cut}'s cut</span></a>`).join(''))}
 function setPhase(v){phase=v;try{sessionStorage.setItem('noirPhase',v)}catch(e){}document.body.dataset.phase=v;$$('[data-phase]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.phase===v));cards()}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-phase]');if(b){setPhase(b.dataset.phase);if(location.hash.slice(1)==='handoff')location.hash='home'}});
 setPhase(phase);
@@ -720,5 +720,48 @@ body[data-v=home] .demo{display:none}
 body[data-v=home]:not([data-phase=live]) footer .su,body[data-v=early] footer .su{display:none}
 @media (prefers-reduced-motion:reduce){.ch.film>.m{animation:none}}
 </style>
+<style>
+/* de-template pass */
+.wm{display:inline-flex;flex-direction:column;align-items:center;line-height:1;letter-spacing:0;padding:0;text-decoration:none}
+.wm .wn{font-size:26px;font-weight:400;letter-spacing:.06em}
+.wm .wa{font-size:9px;font-weight:500;letter-spacing:.42em;margin-top:3px;padding-left:.42em}
+.fwm .wn{font-size:34px}.fwm .wa{font-size:11px}
+.ch.film>.m{animation:none}
+.ul,.links .ul{font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:currentColor}
+.cols{display:flex;flex-wrap:wrap;gap:6px 22px}
+.colb{min-height:40px;padding:0;border:0;border-bottom:1px solid transparent;font-size:15px;color:var(--soft)}
+.colb:hover{color:var(--ink)}
+.colb[aria-pressed=true]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.sz{border-color:var(--line)}.sz:hover{border-color:var(--ink)}
+.card .serif{font-size:26px}
+.card .price{font-size:14px}
+.card .cut{font-size:14px;margin-top:-10px}
+.ci img+img{transition:opacity .3s}
+</style>
+<style>
+/* type setups: t-c = chosen (EB Garamond for N° and names, Helvetica for the rest). t-a = old locked. t-b = one sans */
+.wm,.wm *{font-family:'Cormorant Garamond',Georgia,serif!important}
+body.t-c,body.t-b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.t-c .serif{font-family:'EB Garamond',Georgia,serif;font-weight:400}
+.t-b .serif{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:-.01em}
+:is(.t-c,.t-b) :is(.lab,.btn,.zone b,summary,.links .ul,.tag,footer nav,.ch .tagf){text-transform:none;letter-spacing:0;font-weight:400}
+:is(.t-c,.t-b) :is(.lab,.btn,summary,footer nav,.tag){font-size:14px}
+:is(.t-c,.t-b) .zone b{font-size:13px}
+:is(.t-c,.t-b) .info h1{font-size:56px;line-height:1;font-weight:400}
+.t-b .info h1{font-size:40px}
+.t-b .card .serif{font-size:16px}
+.t-b .big{font-size:56px}
+:is(.t-c,.t-b) .ch .reg .serif{font-weight:400}
+:is(.t-c,.t-b) :is(.sz,.qty,.notify input){border-color:rgba(14,26,42,.28)}
+:is(.t-c,.t-b) .sz:hover{border-color:var(--ink)}
+.tsw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin:8px 0 24px}
+.tsw button{border:1px solid var(--line);background:none;min-height:36px;padding:0 14px;cursor:pointer;font-size:13px}
+.tsw button[aria-pressed=true]{background:var(--mid);color:var(--bone);border-color:var(--mid)}
+</style>
+<script>
+(()=>{let t='t-c';try{t=sessionStorage.getItem('noirType')||'t-c'}catch(e){}
+const set=v=>{document.body.classList.remove('t-a','t-b','t-c');document.body.classList.add(v);try{sessionStorage.setItem('noirType',v)}catch(e){}document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===v))};
+set(t);document.addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(b)set(b.dataset.type)});})();
+</script>
 </body>
 </html>
