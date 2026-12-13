@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noir Attire website demo</title>
 <meta name="claude:search" content="A clickable prototype of the Noir Attire online store with home, shop, three product pages, a size assistant side panel, bag drawer, checkout, order received, size guide and policy pages. Midnight and bone palette, serif wordmark, moody cloth photography. A working website mock-up made as a developer handoff.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2299%22 fill=%22%230E1A2A%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2288%22 fill=%22none%22 stroke=%22%23CDB079%22 stroke-width=%225%22/%3E%3Ctext x=%22100%22 y=%22125%22 text-anchor=%22middle%22 fill=%22%23CDB079%22 font-family=%22Georgia,serif%22 font-size=%2270%22%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:wght@400;500&family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +28,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4;flex
 </head>
 <body class="t-c">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="seal" viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#0E1A2A"/><circle cx="100" cy="100" r="90" fill="none" stroke="#CDB079" stroke-width="1.4"/><circle cx="100" cy="100" r="84" fill="none" stroke="#CDB079" stroke-width=".6"/><text x="100" y="106" text-anchor="middle" fill="#CDB079" font-family="Cormorant Garamond, Georgia, serif" font-size="46" letter-spacing="3">NOIR</text><text x="101" y="130" text-anchor="middle" fill="#CDB079" font-family="Cormorant Garamond, Georgia, serif" font-size="12" font-weight="500" letter-spacing="7">ATTIRE</text></symbol>
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
@@ -191,12 +193,15 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </div>
 <p class="note" id="pModel">He is 183 cm. Wears M.</p>
 <div>
-<section class="ps"><h2>Cloth</h2><dl class="facts" id="pMat"></dl></section>
 <details class="ps" id="mBox"><summary>Measurements<svg class="i"><use href="#i-down"/></svg></summary><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></details>
 <details class="ps"><summary>Delivery and returns<svg class="i"><use href="#i-down"/></svg></summary><p>Cash on delivery. Open it with the courier before you pay.</p><p>Change of mind: 7 days. Faults: 14 days. <a href="#returns">How returns work</a></p></details>
 </div>
 </div>
 </div>
+<section class="band study" aria-label="Cloth study"><div class="wrap cs">
+<figure class="cs-img"><img id="csImg" src="./n02-w.jpg" alt="Placeholder for a close photograph of the cloth."><figcaption>Placeholder. Close photograph of the cloth.</figcaption></figure>
+<div class="cs-txt"><span class="numeral" id="csN">N°02</span><h2>Cloth study</h2><dl class="facts" id="pMat"></dl></div>
+</div></section>
 <div class="mbar"><span id="mbName">N°02 · EGP —</span><button class="btn" id="mbAdd">Add to bag</button></div>
 </section>
 
@@ -348,7 +353,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <tr><td>Colours</td><td>Midnight #0E1A2A header, footer, hero, home, shop. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
 <tr><td>Type</td><td>EB Garamond for N° numbers and product names only. Host Grotesk (Google Fonts, free) for everything else: two sizes, sentence case, no letter-spacing. No serif headlines. Wordmark stays the logo file, never retyped</td></tr><tr><td>Layout</td><td>Twelve columns, 24px gutters. Each home module changes width: full-bleed film, then a 7+4 spread (photo left, the N° numeral right), then a grid of small product tiles beside one tall campaign photo, then one inset close-up of the cloth. Product page: images in one inset column, info column on the right. Captions small under photos: place, season, or which N° is worn</td></tr><tr><td>Grounds</td><td>Midnight for home, shop, header, footer. Bone for product pages, bag, checkout and policy pages</td></tr><tr><td>Addresses</td><td>Each N° keeps one address forever, for example /n/01. Never renumber, never reuse</td></tr><tr><td>System text</td><td>Use the exact strings in this demo for empty bag, sold out, notify, errors, 404, order received. No platform defaults, no Powered by line, no payment-icon strip</td></tr><tr><td>Later</td><td>Archive page after the first drop sells: every N° ever made, sold out kept and marked</td></tr>
 <tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
-<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Left out until the real seal file exists. Then small, in the footer only</td></tr>
+<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Drawn here from the brand spec only. Replace with the master seal file. Used in three places: footer, order received, browser tab icon. Gold stays on the seal only</td></tr><tr><td>Grain</td><td>Fine film grain over campaign photos and film only. Never over product photos or text</td></tr><tr><td>Cloth study</td><td>Midnight band under every product page: close photograph of the cloth, then cloth, weight, weave, hand, closure, made in, care from the tech pack</td></tr>
 <tr><td>Admin settings</td><td>Sizes, prices, stock, delivery fee per area, max pieces per order, stock hold time, few-left number (off by default)</td></tr>
 </tbody></table>
 </div>
@@ -371,8 +376,8 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 
 <section data-view="404" hidden>
 <div class="doc" style="text-align:center;padding-block:140px">
-<h1 class="serif" style="font-size:64px;font-weight:300">Not here.</h1>
-<p>This page was never made, or moved.</p>
+<h1 class="serif" style="font-size:64px;font-weight:300">Nothing kept here.</h1>
+<p>This page was never made, or it moved.</p>
 <a class="link" href="#home">Back to the start</a>
 </div>
 </section>
@@ -431,9 +436,9 @@ footer nav a{text-decoration:none;opacity:.85}footer nav a:hover{color:var(--cam
 </style>
 <footer><div class="wrap">
 <form class="su su-form" novalidate><p class="lab" style="margin:0">Early access</p><p style="margin:0">The next release reaches this list first.</p><div class="sur"><label class="vh" for="fEmail">Email</label><input id="fEmail" type="email" name="email" placeholder="Your email" required><button aria-label="Sign up"><svg class="i"><use href="#i-arrow"/></svg></button></div><label class="sc"><input type="checkbox" name="ok" required>Email me about new releases. Unsubscribe anytime.</label><p class="sm" aria-live="polite"></p></form>
-<span class="wm serif fwm"><span class="wn">NOIR</span><span class="wa">ATTIRE</span></span>
+<svg class="fseal" role="img" aria-label="Noir Attire seal"><use href="#seal"/></svg>
 <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#size-guide">Size guide</a><a href="#shipping">Delivery</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a><a href="https://www.instagram.com/noirattire.eg/">Instagram</a><a href="#handoff">Handoff notes</a></nav>
-<div class="fb"><span>Noir Attire</span><span>Cash on delivery across Egypt</span></div>
+<div class="fb"><span>Found, not advertised.</span><span>Cash on delivery across Egypt</span></div>
 </div></footer>
 
 <script>
@@ -485,7 +490,7 @@ $('#sizes').addEventListener('click',e=>{
   if(isOut(p,s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
   sel=s;$('#notifyBox').hidden=true;$('#pMsg').textContent='';markSel();
 });
-function fillMat(){const p=P[cur],c=p.col?p.col.find(x=>x[0]===col):null,TP='<span class="tp">From the tech pack</span>';$('#pMat').innerHTML=[['Cloth',c?c[1]:TP],['Weight',TP],['Closure',TP],['Made in',TP],['Care',TP]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+function fillMat(){const p=P[cur],c=p.col?p.col.find(x=>x[0]===col):null,TP='<span class="tp">From the tech pack</span>';$('#csN').textContent=p.n;$('#csImg').src=IM(cur)[0].replace(/-a\.jpg$/,'-w.jpg');$('#pMat').innerHTML=[['Cloth',c?c[1]:TP],['Weight',TP],['Weave',TP],['Hand',TP],['Closure',TP],['Made in',TP],['Care',TP]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
 function colInfo(){const c=P[cur].col.find(c=>c[0]===col);$('#pCloth').hidden=false;$('#pCloth').textContent=c[1]+'.';$('#colMat').textContent=c[1]+'.';fillMat();$$('.colb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===col))}
 $('#cols').addEventListener('click',e=>{const b=e.target.closest('.colb');if(!b)return;col=b.dataset.c;colInfo()});
 function markSel(){$$('.sz').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sel))}
@@ -566,7 +571,7 @@ $('#coForm').addEventListener('submit',e=>{
   bag=[];save();count();e.target.reset();fillAreas();location.hash='received';
 });
 function renderDone(){
-  $('#doneBox').innerHTML=`<span class="lab" style="color:var(--soft)">Order ${order.id}</span><h1 class="serif">Received.</h1><p class="serif" style="font-size:26px;margin:0;line-height:1.3">A WhatsApp message follows shortly. Confirm it there.</p><div><div class="kv"><span class="note">Pieces</span><span>${order.items.map(i=>`${P[i.k].n}${i.c?' · '+esc(i.c):''} · ${i.s} × ${i.q}`).join('<br>')}</span></div><div class="kv"><span class="note">Payment</span><span>Cash on delivery</span></div><div class="kv"><span class="note">To</span><span>${esc(order.addr)}</span></div><div class="kv"><span class="note">Arriving</span><span>In 2 to 3 working days</span></div></div><ol style="margin:0;padding-left:18px;font-size:15px"><li>Confirm on WhatsApp within 48 hours.</li><li>The courier calls before arriving.</li><li>Open it with the courier. Then pay.</li></ol><p class="note" style="margin:0">A copy is in your email.</p><a href="#shop" class="link" style="align-self:flex-start">${ic('left')}Back to the shop</a>`;
+  $('#doneBox').innerHTML=`<svg class="dseal" aria-hidden="true"><use href="#seal"/></svg><span class="lab" style="color:var(--soft)">Order ${order.id}</span><h1 class="serif">Received.</h1><p class="serif" style="font-size:26px;margin:0;line-height:1.3">A WhatsApp message follows shortly. Confirm it there.</p><div><div class="kv"><span class="note">Pieces</span><span>${order.items.map(i=>`${P[i.k].n}${i.c?' · '+esc(i.c):''} · ${i.s} × ${i.q}`).join('<br>')}</span></div><div class="kv"><span class="note">Payment</span><span>Cash on delivery</span></div><div class="kv"><span class="note">To</span><span>${esc(order.addr)}</span></div><div class="kv"><span class="note">Arriving</span><span>In 2 to 3 working days</span></div></div><ol style="margin:0;padding-left:18px;font-size:15px"><li>Confirm on WhatsApp within 48 hours.</li><li>The courier calls before arriving.</li><li>Open it with the courier. Then pay.</li></ol><p class="note" style="margin:0">A copy is in your email.</p><a href="#shop" class="link" style="align-self:flex-start">${ic('left')}Back to the shop</a>`;
 }
 
 /* size guide page */
@@ -889,6 +894,27 @@ details.ps summary .i{transition:transform .2s}
 details.ps[open] summary .i{transform:rotate(180deg)}
 details.ps>:not(summary){margin-bottom:14px}
 details.ps p{font-size:14px;margin:0 0 8px}
+</style>
+<style>
+/* identity pass: seal, grain, cloth study, the closing band */
+.fseal{width:76px;height:76px;display:block}
+.dseal{width:88px;height:88px;display:block;margin-bottom:8px}
+footer .fb span:first-child{font-family:'EB Garamond',Georgia,serif;font-size:17px;color:var(--bone)}
+.grain{position:relative}
+.grain::after,.ch::after,.sp-img::after,.eg .look>div::after,.mi::after,.cs-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sp-img,.mi,.cs-img{position:relative}
+.sp-img::after{bottom:auto;height:calc(100% - 28px)}
+.cs-img::after{bottom:auto;height:calc(100% - 28px)}
+.study{margin-top:0}
+.cs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:clamp(72px,8vw,128px);align-items:start}
+.cs-img{grid-column:1/span 7;margin:0}
+.cs-img img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.cs-txt{grid-column:9/span 4}
+.cs-txt .numeral{font-size:clamp(72px,7vw,120px);margin-bottom:24px}
+.cs-txt h2{font-size:14px;font-weight:500;margin:0 0 14px}
+.study .facts dt{color:#b9b4ab}.study .tp{color:#b9b4ab}
+.study .facts{border-top:1px solid var(--navy);padding-top:14px;row-gap:10px}
+@media(max-width:760px){.cs{grid-template-columns:1fr;row-gap:28px}.cs-img,.cs-txt{grid-column:1}}
 </style>
 </body>
 </html>
