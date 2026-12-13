@@ -122,7 +122,7 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 </section>
 <section class="wrap edit"><div class="eg" data-grid="edit"></div></section>
 <section class="band arrive" aria-label="How it arrives"><div class="wrap ar">
-<figure class="ar-img"><img src="./n01-c.jpg" alt="Placeholder for a photograph of the parcel: kraft mailer, tissue, seal."><figcaption>Placeholder. The parcel, as it arrives.</figcaption></figure>
+<figure class="ar-img"><div class="vb"><video src="./v-pack.mp4" poster="./v-pack.jpg" muted loop playsinline preload="metadata" aria-label="Placeholder loop. Tissue folded, then the seal."></video><button class="vp" type="button">Pause</button></div><figcaption>Tissue folded, then the seal.</figcaption></figure>
 <div class="ar-txt">
 <h2>How it arrives</h2>
 <dl class="arl">
@@ -134,7 +134,11 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 <button class="ul" data-wa>Ask us on WhatsApp</button>
 </div>
 </div></section>
-<figure class="wrap macro"><div class="mi"><img src="./n02-w.jpg" alt="Placeholder for a close photograph of the gabardine."></div><figcaption>N°02. The gabardine, close.</figcaption></figure>
+<section class="wrap strip" aria-label="Short films">
+<figure class="sv s1"><div class="vb"><video src="./v-cloth.mp4" poster="./v-cloth.jpg" muted loop playsinline preload="metadata" aria-label="Placeholder loop. Window light moving across the gabardine."></video><button class="vp" type="button">Pause</button></div><figcaption>N°02. The gabardine, in window light.</figcaption></figure>
+<figure class="sv s2"><div class="vb"><video src="./v-light.mp4" poster="./v-light.jpg" muted loop playsinline preload="metadata" aria-label="Placeholder loop. Late light on a wall in Alexandria."></video><button class="vp" type="button">Pause</button></div><figcaption>Alexandria. Late light.</figcaption></figure>
+<figure class="sv s3"><div class="vb"><img src="./n03-c.jpg" alt="Placeholder for a close photograph of the N°03 knit."></div><figcaption>N°03. The knit, close.</figcaption></figure>
+</section>
 </div>
 <div data-ph="after">
 <div class="ch">
@@ -212,7 +216,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </div>
 </div>
 <section class="band study" aria-label="Cloth study"><div class="wrap cs">
-<figure class="cs-img"><img id="csImg" src="./n02-w.jpg" alt="Placeholder for a close photograph of the cloth."><figcaption>Placeholder. Close photograph of the cloth.</figcaption></figure>
+<figure class="cs-img"><div class="vb"><video src="./v-cloth.mp4" poster="./v-cloth.jpg" muted loop playsinline preload="metadata" aria-label="Placeholder loop. Light moving across the cloth."></video><button class="vp" type="button">Pause</button></div><figcaption>The cloth, in moving light.</figcaption></figure>
 <div class="cs-txt"><span class="numeral" id="csN">N°02</span><h2>Cloth study</h2><dl class="facts" id="pMat"></dl></div>
 </div></section>
 <section class="wrap others" aria-label="Also from winter"><h2>Also from winter</h2><div class="oth" id="others"></div></section>
@@ -367,7 +371,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <tr><td>Colours</td><td>Midnight #0E1A2A bands and footer. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
 <tr><td>Type</td><td>EB Garamond for N° numbers and product names only. Host Grotesk (Google Fonts, free) for everything else: two sizes, sentence case, no letter-spacing. No serif headlines. Wordmark stays the logo file, never retyped</td></tr><tr><td>Layout</td><td>Twelve columns, 24px gutters. Each home module changes width: full-bleed film, then a 7+4 spread (photo left, the N° numeral right), then a grid of small product tiles beside one tall campaign photo, then one inset close-up of the cloth. Product page: images in one inset column, info column on the right. Captions small under photos: place, season, or which N° is worn</td></tr><tr><td>Grounds</td><td>Bone page. Midnight bands for character: the N° spread on home, the cloth study on product pages, the footer. Never Midnight next to Midnight</td></tr><tr><td>Addresses</td><td>Each N° keeps one address forever, for example /n/01. Never renumber, never reuse</td></tr><tr><td>System text</td><td>Use the exact strings in this demo for empty bag, sold out, notify, errors, 404, order received. No platform defaults, no Powered by line, no payment-icon strip</td></tr><tr><td>Later</td><td>Archive page after the first drop sells: every N° ever made, sold out kept and marked</td></tr>
 <tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
-<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Drawn here from the brand spec only. Replace with the master seal file. Used in three places: footer, order received, browser tab icon. Gold stays on the seal only</td></tr><tr><td>Grain</td><td>Fine film grain over campaign photos and film only. Never over product photos or text</td></tr><tr><td>How it arrives</td><td>Midnight band on home: photo of the real parcel, then four plain lines (packed, paid, fitted, returned). Text only, no icons. Every line must stay true to the live policy</td></tr><tr><td>Also from winter</td><td>Under the cloth study: the other pieces from the same drop. No recommendations engine, no "you may also like"</td></tr><tr><td>Cloth study</td><td>Midnight band under every product page: close photograph of the cloth, then cloth, weight, weave, hand, closure, made in, care from the tech pack</td></tr>
+<tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Drawn here from the brand spec only. Replace with the master seal file. Used in three places: footer, order received, browser tab icon. Gold stays on the seal only</td></tr><tr><td>Grain</td><td>Fine film grain over campaign photos and film only. Never over product photos or text</td></tr><tr><td>How it arrives</td><td>Midnight band on home: photo of the real parcel, then four plain lines (packed, paid, fitted, returned). Text only, no icons. Every line must stay true to the live policy</td></tr><tr><td>Also from winter</td><td>Under the cloth study: the other pieces from the same drop. No recommendations engine, no "you may also like"</td></tr><tr><td>Short films</td><td>Short muted loops, 4 to 8 seconds, poster image first, play only when on screen, a Pause control on each, no autoplay for people who turn motion off. Three places: home strip (cloth in light, Alexandria, a still), How it arrives (tissue and seal, hands only, never the founder), cloth study (light across the cloth; water on the water-resistant N°02). Shot on a phone is fine. Keep each under 1 MB</td></tr><tr><td>Cloth study</td><td>Midnight band under every product page: close photograph of the cloth, then cloth, weight, weave, hand, closure, made in, care from the tech pack</td></tr>
 <tr><td>Admin settings</td><td>Sizes, prices, stock, delivery fee per area, max pieces per order, stock hold time, few-left number (off by default)</td></tr>
 </tbody></table>
 </div>
@@ -504,7 +508,7 @@ $('#sizes').addEventListener('click',e=>{
   if(isOut(p,s)){$('#notifyBox').hidden=false;$('#notifyLabel').textContent=s+' is sold out.';$('#pMsg').textContent='';return}
   sel=s;$('#notifyBox').hidden=true;$('#pMsg').textContent='';markSel();
 });
-function fillMat(){const p=P[cur],c=p.col?p.col.find(x=>x[0]===col):null,TP='<span class="tp">From the tech pack</span>';$('#csN').textContent=p.n;$('#others').innerHTML=Object.entries(P).filter(([k])=>k!==cur).map(([k,q])=>card(k,q)).join('');$('#csImg').src=IM(cur)[0].replace(/-a\.jpg$/,'-w.jpg');$('#pMat').innerHTML=[['Cloth',c?c[1]:TP],['Weight',TP],['Weave',TP],['Hand',TP],['Closure',TP],['Made in',TP],['Care',TP]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
+function fillMat(){const p=P[cur],c=p.col?p.col.find(x=>x[0]===col):null,TP='<span class="tp">From the tech pack</span>';$('#csN').textContent=p.n;$('#others').innerHTML=Object.entries(P).filter(([k])=>k!==cur).map(([k,q])=>card(k,q)).join('');$('#pMat').innerHTML=[['Cloth',c?c[1]:TP],['Weight',TP],['Weave',TP],['Hand',TP],['Closure',TP],['Made in',TP],['Care',TP]].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}
 function colInfo(){const c=P[cur].col.find(c=>c[0]===col);$('#pCloth').hidden=false;$('#pCloth').textContent=c[1]+'.';$('#colMat').textContent=c[1]+'.';fillMat();$$('.colb').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===col))}
 $('#cols').addEventListener('click',e=>{const b=e.target.closest('.colb');if(!b)return;col=b.dataset.c;colInfo()});
 function markSel(){$$('.sz').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===sel))}
@@ -965,5 +969,32 @@ body[data-v=home].scrolled .top{background:var(--mid);color:var(--bone);border-b
 <style>@media(max-width:899px){.pdp{align-items:stretch}.gal{width:100%;max-width:100%;min-width:0}}</style>
 <style>aside[data-sum]:empty,aside[data-sum][hidden]{display:none}</style>
 <style>[data-lines] .btn.ghost{max-width:280px}[data-view=bag] [data-lines] .btn.ghost{display:none}</style>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('.vb video')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.dataset.user==='paused'||RM)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25});
+vids.forEach(v=>{if(RM){v.removeAttribute('autoplay');v.closest('.vb').querySelector('.vp').textContent='Play'}io.observe(v)});
+document.addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)return;const v=b.closest('.vb').querySelector('video');if(v.paused){v.dataset.user='';v.play().catch(()=>{});b.textContent='Pause'}else{v.dataset.user='paused';v.pause();b.textContent='Play'}});})();
+</script>
+<style>
+/* films pass: short muted loops with a pause control */
+.vb{position:relative;overflow:hidden;background:var(--navy)}
+.vb video,.vb img{display:block;width:100%;height:100%;object-fit:cover}
+.vp{position:absolute;left:12px;bottom:10px;background:none;border:0;color:var(--bone);font-size:12px;padding:6px 4px;min-height:32px;cursor:pointer;opacity:.85;text-decoration:underline;text-underline-offset:4px}
+.vp:hover{opacity:1}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-block:clamp(96px,11vw,176px);align-items:start}
+.sv{margin:0}
+.sv .vb{aspect-ratio:3/4}
+.s1{grid-column:2/span 3;margin-top:64px}
+.s2{grid-column:6/span 4}.s2 .vb{aspect-ratio:4/5}
+.s3{grid-column:10/span 3;margin-top:140px}
+.sv .vb::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ar-img .vb{aspect-ratio:4/5}.cs-img .vb{aspect-ratio:4/3}
+.ar-img::after,.cs-img::after{display:none}
+@media(max-width:760px){
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:100%}
+.sv{flex:0 0 72%;scroll-snap-align:start;margin-top:0!important}
+}
+</style>
 </body>
 </html>
