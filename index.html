@@ -114,11 +114,12 @@ body[data-phase=before] [data-ph~=before],body[data-phase=live] [data-ph~=live],
 <div class="m hero-m" role="img" aria-label="Window light on a dark wall. Placeholder for the skit film."></div>
 <div class="cap"><span class="lab">Winter</span><a href="#shop" class="lab go">Shop</a></div>
 </div>
-<section class="spread wrap">
+<section class="wrap edit"><div class="eg" data-grid="edit"></div></section>
+<div class="band"><section class="spread wrap">
 <figure class="sp-img"><img src="./n02-b.jpg" alt="Placeholder for one campaign photograph of N°02."><figcaption>Alexandria. Winter.</figcaption></figure>
 <div class="sp-txt"><span class="numeral">N°02</span><p>Men's cut. Two cloths.</p><p class="clothl">Gabardine. Water-resistant.</p><a class="ul" href="#n02">View N°02</a></div>
 </section>
-<section class="wrap edit"><div class="eg" data-grid="edit"></div></section>
+</div>
 <figure class="wrap macro"><div class="mi"><img src="./n02-w.jpg" alt="Placeholder for a close photograph of the gabardine."></div><figcaption>N°02. The gabardine, close.</figcaption></figure>
 </div>
 <div data-ph="after">
@@ -191,8 +192,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <p class="note" id="pModel">He is 183 cm. Wears M.</p>
 <div>
 <section class="ps"><h2>Cloth</h2><dl class="facts" id="pMat"></dl></section>
-<section class="ps" id="mBox"><h2>Measurements</h2><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></section>
-<section class="ps"><h2>Delivery and returns</h2><p>Cash on delivery. Open it with the courier before you pay.</p><p>Change of mind: 7 days. Faults: 14 days. <a href="#returns">How returns work</a></p></section>
+<details class="ps" id="mBox"><summary>Measurements<svg class="i"><use href="#i-down"/></svg></summary><div style="overflow-x:auto"><table id="mTable"></table></div><p class="note">Garment laid flat, in cm. Tolerance ±1 cm. <a href="#size-guide">How to measure</a></p></details>
+<details class="ps"><summary>Delivery and returns<svg class="i"><use href="#i-down"/></svg></summary><p>Cash on delivery. Open it with the courier before you pay.</p><p>Change of mind: 7 days. Faults: 14 days. <a href="#returns">How returns work</a></p></details>
 </div>
 </div>
 </div>
@@ -865,6 +866,29 @@ figcaption{font-size:12px;color:var(--soft);margin-top:10px}
 .macro .mi,.macro figcaption{margin-inline:0}
 .macro img{aspect-ratio:4/3}
 }
+</style>
+<style>
+/* mixed grounds: Bone page, Midnight bands for character */
+.band{background:var(--mid);color:var(--bone);margin-top:clamp(96px,11vw,176px)}
+.band .spread{padding-block:clamp(72px,8vw,128px)}
+.band figcaption{color:#b9b4ab}
+.band .clothl{color:var(--camel)}
+.band .ul{color:var(--bone)}
+.band :focus-visible{outline-color:var(--bone)}
+footer{background:var(--mid);color:var(--bone);border-top:0}
+footer nav a:hover{color:var(--camel)}
+footer .fb{border-top-color:var(--navy);color:#b9b4ab}
+footer .sur{border-bottom-color:var(--bone)}footer .sur input,footer .sur button{color:var(--bone)}footer .sur input::placeholder{color:#b9b4ab}
+footer .sc input{accent-color:var(--camel)}
+footer :focus-visible{outline-color:var(--bone)}
+.macro{padding-bottom:clamp(96px,11vw,176px)}
+details.ps{border-top:1px solid var(--line);padding:0}
+details.ps summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font-size:14px;font-weight:500}
+details.ps summary::-webkit-details-marker{display:none}
+details.ps summary .i{transition:transform .2s}
+details.ps[open] summary .i{transform:rotate(180deg)}
+details.ps>:not(summary){margin-bottom:14px}
+details.ps p{font-size:14px;margin:0 0 8px}
 </style>
 </body>
 </html>
