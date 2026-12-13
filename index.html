@@ -1018,5 +1018,19 @@ a.ul:hover,.ul:hover{text-decoration-color:var(--camel)}
 .filmband figcaption{color:#C9C3B8}
 .edit{padding-bottom:clamp(96px,11vw,176px)}
 </style>
+<style>
+/* films strip: in sync */
+.filmband .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;align-items:start;max-width:1600px;margin-inline:auto;padding-inline:clamp(16px,4vw,48px)}
+.filmband .sv{margin:0!important;grid-column:auto!important}
+.filmband .sv .vb,.filmband .s2 .vb{aspect-ratio:4/5}
+.filmband figcaption{margin-top:12px;min-height:1.4em}
+@media(max-width:760px){
+.filmband .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-inline:20px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.filmband .strip::-webkit-scrollbar{display:none}
+.filmband .sv{flex:0 0 78%;scroll-snap-align:start}
+.filmband .strip::after{content:"";flex:0 0 8px}
+}
+</style>
+<style>.others{max-width:none;padding-inline:max(clamp(16px,4vw,48px),calc((100vw - 1600px)/2 + clamp(16px,4vw,48px)))}@media(max-width:760px){.others{padding-inline:20px}}</style>
 </body>
 </html>
