@@ -368,7 +368,7 @@ hr{border:0;border-top:1px solid var(--line);margin:4px 0;width:100%}
 <table><tbody>
 <tr><td>Button words</td><td>Add to bag · Checkout · Sold out · Notify me · Size guide · Find your size · Place order</td></tr>
 <tr><td>Never</td><td>Pop-ups, countdowns, sale badges, strikethrough prices, reviews, star ratings, rotating promo bars, discount field at checkout</td></tr>
-<tr><td>Colours</td><td>Midnight #0E1A2A bands and footer. Bone #EFEAE0 product pages. Navy #1D2F4E depth. Camel #BFA478 hairlines and hover. Oxblood #5A2A2E one moment per page. Champagne #CDB079 seal only</td></tr>
+<tr><td>Colours</td><td>Roles, not decoration. Bone #EFEAE0 is the paper. Pane #E6DFD2 (Bone deepened with Camel) is the second paper for the films strip and the other pieces. Midnight #0E1A2A is the frame (header, footer) and all text and buttons. Navy #1D2F4E is the feature band (How it arrives, Cloth study) and the button hover. Camel #BFA478 is hairlines on Bone and small labels on dark, never text on Bone. Oxblood #5A2A2E appears once per page: the cloth line under the N°. Champagne #CDB079 is the seal only. Target share of a page: Bone and Pane about half, photos and film about a third, Midnight and Navy the rest, accents under 2 percent. Navy never touches Midnight</td></tr>
 <tr><td>Type</td><td>EB Garamond for N° numbers and product names only. Host Grotesk (Google Fonts, free) for everything else: two sizes, sentence case, no letter-spacing. No serif headlines. Wordmark stays the logo file, never retyped</td></tr><tr><td>Layout</td><td>Twelve columns, 24px gutters. Each home module changes width: full-bleed film, then a 7+4 spread (photo left, the N° numeral right), then a grid of small product tiles beside one tall campaign photo, then one inset close-up of the cloth. Product page: images in one inset column, info column on the right. Captions small under photos: place, season, or which N° is worn</td></tr><tr><td>Grounds</td><td>Bone page. Midnight bands for character: the N° spread on home, the cloth study on product pages, the footer. Never Midnight next to Midnight</td></tr><tr><td>Addresses</td><td>Each N° keeps one address forever, for example /n/01. Never renumber, never reuse</td></tr><tr><td>System text</td><td>Use the exact strings in this demo for empty bag, sold out, notify, errors, 404, order received. No platform defaults, no Powered by line, no payment-icon strip</td></tr><tr><td>Later</td><td>Archive page after the first drop sells: every N° ever made, sold out kept and marked</td></tr>
 <tr><td>Surfaces</td><td>Flat. No shadows, no gradients, square corners</td></tr>
 <tr><td>Photos</td><td>Every image here is a generated placeholder. Replace with the real shoot</td></tr><tr><td>Seal</td><td>Drawn here from the brand spec only. Replace with the master seal file. Used in three places: footer, order received, browser tab icon. Gold stays on the seal only</td></tr><tr><td>Grain</td><td>Fine film grain over campaign photos and film only. Never over product photos or text</td></tr><tr><td>How it arrives</td><td>Midnight band on home: photo of the real parcel, then four plain lines (packed, paid, fitted, returned). Text only, no icons. Every line must stay true to the live policy</td></tr><tr><td>Also from winter</td><td>Under the cloth study: the other pieces from the same drop. No recommendations engine, no "you may also like"</td></tr><tr><td>Short films</td><td>Short muted loops, 4 to 8 seconds, poster image first, play only when on screen, a Pause control on each, no autoplay for people who turn motion off. Three places: home strip (cloth in light, Alexandria, a still), How it arrives (tissue and seal, hands only, never the founder), cloth study (light across the cloth; water on the water-resistant N°02). Shot on a phone is fine. Keep each under 1 MB</td></tr><tr><td>Cloth study</td><td>Midnight band under every product page: close photograph of the cloth, then cloth, weight, weave, hand, closure, made in, care from the tech pack</td></tr>
@@ -477,7 +477,7 @@ let cur='n02',col=null,sel=null,ans={},step=0,order=null,lbI=0,lastFocus=null;
 const isOut=(p,s)=>phase==='after'||p.out.includes(s);
 const save=()=>{try{sessionStorage.setItem('noirBag',JSON.stringify(bag))}catch(e){}};
 
-function card(k,p,cls=''){return `<a class="card ${cls}" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="price">${phase==='after'?'Sold out':'EGP —'}</span></div><span class="cut">${p.cut}'s cut</span>${p.col?'<span class="clothl">Gabardine. Water-resistant.</span>':''}</a>`}
+function card(k,p,cls=''){return `<a class="card ${cls}" href="#${k}"><div class="ci"><img src="${IM(k)[0]}" alt="${p.n}" loading="lazy"><img src="${IM(k)[1]}" alt="" loading="lazy"></div><div class="row"><span class="serif">${p.n}</span><span class="price">${phase==='after'?'Sold out':'EGP —'}</span></div><span class="cut">${p.cut}'s cut</span>${p.col?'<span class="clothc">Gabardine. Water-resistant.</span>':''}</a>`}
 function cards(){$$('[data-grid]').forEach(g=>{const E=Object.entries(P);if(g.dataset.grid==='edit'){g.innerHTML=E.map(([k,p],i)=>card(k,p,'t'+(i+1))).join('')+'<figure class="look"><div><img src="./n01-w.jpg" alt="Placeholder for one campaign photograph." loading="lazy"></div><figcaption>Worn: N°01 and N°03.</figcaption></figure>'}else g.innerHTML=E.map(([k,p])=>card(k,p)).join('')})}
 function setPhase(v){phase=v;try{sessionStorage.setItem('noirPhase',v)}catch(e){}document.body.dataset.phase=v;$$('[data-phase]').forEach(b=>b.tagName==='BUTTON'&&b.setAttribute('aria-pressed',b.dataset.phase===v));cards()}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-phase]');if(b){setPhase(b.dataset.phase);if(location.hash.slice(1)==='handoff')location.hash='home'}});
@@ -995,6 +995,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vp');if(!b)retu
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;max-width:100%}
 .sv{flex:0 0 72%;scroll-snap-align:start;margin-top:0!important}
 }
+</style>
+<style>
+/* colour roles pass */
+.band{background:var(--navy)}
+.band figcaption,.study .facts dt,.study .tp{color:#C9C3B8}
+.band .facts,.arl,.arl div{border-color:rgba(239,234,224,.16)!important}
+.arl dt{color:var(--camel)}
+.strip{background:var(--pane);max-width:none;padding-inline:max(24px,calc((100vw - 1600px)/2 + 48px))}
+.others{background:var(--pane);max-width:none;padding-inline:max(24px,calc((100vw - 1600px)/2 + 48px))}
+.clothc{font-size:13px;color:var(--soft);margin-top:-6px}
+.btn:not(.ghost):hover{background:var(--navy)}
+a.ul:hover,.ul:hover{text-decoration-color:var(--camel)}
+.top a:hover,footer a:hover{color:var(--camel)}
+@media(max-width:760px){.strip,.others{padding-inline:16px}}
 </style>
 </body>
 </html>
